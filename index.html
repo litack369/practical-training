@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCT-100-003 化工控制实训装置 - 产品说明书</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #1c2333;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --text3: #6e7681;
+  --accent: #58a6ff;
+  --accent2: #1f6feb;
+  --orange: #d29922;
+  --green: #3fb950;
+  --red: #f85149;
+  --purple: #bc8cff;
+  --pink: #db61a2;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* top nav */
+.top-nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  height:48px; background:rgba(13,17,23,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; padding:0 20px 0 180px;
+}
+.top-nav .logo { font-size:.9rem; font-weight:700; color:var(--accent); margin-right:auto; }
+.top-nav .logo span { color:var(--text3); font-weight:400; }
+
+/* left sidebar */
+.sidebar {
+  position:fixed; top:48px; left:0; bottom:0; z-index:99;
+  width:160px; background:var(--bg2);
+  border-right:1px solid var(--border);
+  padding:.5rem 0; overflow-y:auto;
+}
+.sidebar-title {
+  font-size:.65rem; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--text3); padding:.4rem .8rem .2rem; font-weight:500;
+}
+.sidebar a {
+  display:block; padding:.25rem .8rem;
+  font-size:.72rem; color:var(--text2);
+  text-decoration:none; transition:color .15s,background .15s;
+  border-left:2px solid transparent;
+}
+.sidebar a:hover { color:var(--accent); background:rgba(88,166,255,.04); }
+.sidebar a.active { color:var(--accent); border-left-color:var(--accent); background:rgba(88,166,255,.06); }
+
+/* main content */
+.main { margin-left:160px; padding-top:48px; }
+
+/* hero */
+.hero {
+  min-height:50vh; display:flex; flex-direction:column; justify-content:center;
+  padding:4rem 3rem 3rem; position:relative; overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero::after {
+  content:''; position:absolute; top:-40%; right:-5%;
+  width:500px; height:500px;
+  background:radial-gradient(circle,rgba(88,166,255,.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero .badge {
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.2rem .6rem; border:1px solid var(--accent); border-radius:4px;
+  font-size:.7rem; color:var(--accent); margin-bottom:1.2rem; width:fit-content;
+}
+.hero h1 { font-size:clamp(2rem,4vw,3.5rem); font-weight:800; line-height:1.15; margin-bottom:.5rem; }
+.hero h1 .dim { color:var(--text3); font-weight:300; }
+.hero .sub { font-size:clamp(.9rem,1.3vw,1.05rem); color:var(--text2); max-width:600px; margin:.6rem 0 1.5rem; line-height:1.8; }
+.hero .tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+.hero .tags span {
+  font-size:.68rem; padding:.15rem .5rem; border-radius:3px;
+  background:var(--bg3); border:1px solid var(--border); color:var(--text2);
+}
+
+/* section */
+section { padding:3rem 3rem; border-bottom:1px solid var(--border); }
+.section-header { margin-bottom:2rem; }
+.section-header .num { font-size:.65rem; color:var(--text3); letter-spacing:.1em; display:block; margin-bottom:.2rem; }
+.section-header h2 { font-size:1.3rem; font-weight:700; margin-bottom:.3rem; }
+.section-header p { font-size:.82rem; color:var(--text2); max-width:700px; }
+
+/* grid */
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.6rem; }
+.card {
+  background:var(--bg2); border:1px solid var(--border); border-radius:6px;
+  padding:1.2rem; transition:border-color .2s;
+}
+.card:hover { border-color:var(--accent2); }
+.card h3 { font-size:.85rem; font-weight:600; margin-bottom:.3rem; }
+.card p { font-size:.78rem; color:var(--text2); line-height:1.6; }
+
+/* specs */
+.spec-item { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:.8rem; text-align:center; }
+.spec-item .label { font-size:.6rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text3); margin-bottom:.15rem; }
+.spec-item .value { font-size:.85rem; font-weight:600; }
+.spec-item .value small { font-weight:400; color:var(--text2); font-size:.7rem; }
+
+/* tables */
+.table-wrap { overflow-x:auto; margin:.5rem 0; }
+table { width:100%; border-collapse:collapse; font-size:.78rem; }
+th { text-align:left; padding:.4rem .6rem; background:var(--bg3); border-bottom:2px solid var(--accent); color:var(--accent); font-weight:600; white-space:nowrap; }
+td { padding:.35rem .6rem; border-bottom:1px solid var(--border); color:var(--text2); }
+td:first-child { font-weight:500; color:var(--text); }
+tr:hover td { background:rgba(88,166,255,.02); }
+
+/* feature block */
+.f-block { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:1.2rem; margin-bottom:.8rem; }
+.f-block .tag { display:inline-block; font-size:.62rem; padding:.1rem .4rem; border-radius:3px; background:rgba(88,166,255,.1); color:var(--accent); margin-bottom:.3rem; }
+.f-block h4 { font-size:.85rem; font-weight:600; margin-bottom:.2rem; }
+.f-block p, .f-block li { font-size:.78rem; color:var(--text2); line-height:1.7; }
+.f-block ul { list-style:none; margin-top:.3rem; }
+.f-block ul li { padding:.1rem 0 .1rem .8rem; position:relative; }
+.f-block ul li::before { content:'-'; position:absolute; left:0; color:var(--accent); }
+
+/* code */
+code { font-family:'Courier New',Consolas,monospace; }
+.code {
+  background:#060a12; border:1px solid var(--border); border-radius:6px;
+  padding:.8rem; font-size:.72rem; line-height:1.7; overflow-x:auto;
+  color:var(--text2); margin:.5rem 0;
+}
+.code .c { color:var(--text3); }
+.code .k { color:var(--purple); }
+.code .s { color:var(--green); }
+.code .n { color:var(--orange); }
+.code .f { color:var(--accent); }
+
+/* api */
+.api-row { display:grid; grid-template-columns:50px 180px 1fr; gap:.4rem; padding:.35rem .6rem; border-radius:4px; background:var(--bg2); border:1px solid var(--border); align-items:center; font-size:.76rem; margin-bottom:.25rem; }
+.api-row .method { font-size:.6rem; font-weight:700; padding:.1rem .3rem; border-radius:3px; text-align:center; }
+.api-row .method.g { background:rgba(63,185,80,.15); color:var(--green); }
+.api-row .method.p { background:rgba(88,166,255,.15); color:var(--accent); }
+.api-row .path { color:var(--text); }
+.api-row .desc { color:var(--text2); font-size:.74rem; }
+@media(max-width:650px){ .api-row{grid-template-columns:45px 1fr} .api-row .desc{grid-column:1/-1} }
+
+/* cmd */
+.cmd-row { display:grid; grid-template-columns:200px 1fr; gap:.6rem; padding:.3rem .6rem; border-radius:4px; background:var(--bg2); border:1px solid var(--border); align-items:center; font-size:.76rem; margin-bottom:.25rem; }
+.cmd-row code { color:var(--accent); font-size:.72rem; }
+.cmd-row span { color:var(--text2); }
+@media(max-width:600px){ .cmd-row{grid-template-columns:1fr;gap:.15rem} }
+
+/* step */
+.step { counter-reset:s; display:flex; flex-direction:column; gap:.6rem; }
+.step-i { display:flex; gap:.8rem; align-items:flex-start; padding:.8rem 1rem; background:var(--bg2); border:1px solid var(--border); border-radius:6px; }
+.step-i::before { counter-increment:s; content:counter(s); font-size:.7rem; font-weight:700; color:var(--accent); background:rgba(88,166,255,.1); width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.step-i h4 { font-size:.8rem; font-weight:600; margin-bottom:.1rem; }
+.step-i p { font-size:.75rem; color:var(--text2); line-height:1.5; }
+.step-i code { font-size:.7rem; color:var(--accent); background:rgba(88,166,255,.06); padding:.05rem .25rem; border-radius:2px; }
+
+/* rgb */
+.rgb-c { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:.8rem; text-align:center; }
+.rgb-c .dot { width:24px; height:24px; border-radius:50%; margin:0 auto .3rem; border:1px solid var(--border); }
+.rgb-c h4 { font-size:.72rem; font-weight:600; }
+.rgb-c p { font-size:.62rem; color:var(--text3); }
+
+/* trouble */
+.t-row { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:.8rem; display:grid; grid-template-columns:1fr 1.5fr; gap:.6rem; margin-bottom:.4rem; }
+.t-row .q { font-size:.78rem; font-weight:600; color:var(--red); }
+.t-row .q::before { content:'! '; }
+.t-row .a { font-size:.74rem; color:var(--text2); }
+.t-row .a code { color:var(--accent); font-size:.7rem; }
+@media(max-width:600px){ .t-row{grid-template-columns:1fr} }
+
+/* back to top */
+#btt {
+  position:fixed; bottom:24px; right:24px; z-index:100;
+  width:36px; height:36px; border-radius:6px;
+  background:var(--bg3); border:1px solid var(--border);
+  color:var(--text2); font-size:1rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:color .15s,border-color .15s; opacity:0; pointer-events:none;
+}
+#btt.show { opacity:1; pointer-events:auto; }
+#btt:hover { color:var(--accent); border-color:var(--accent); }
+
+/* footer */
+footer { padding:1.5rem 3rem 1.5rem 160px; text-align:center; color:var(--text3); font-size:.72rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="logo">PCT<span>-100-003</span></div>
+</nav>
+
+<nav class="sidebar">
+  <div class="sidebar-title">目录</div>
+  <a href="#overview" class="active">产品概述</a>
+  <a href="#specs">技术规格</a>
+  <a href="#pins">硬件接口</a>
+  <a href="#block">系统框图</a>
+  <a href="#features">功能详解</a>
+  <a href="#manual">操作手册</a>
+  <a href="#params">参数调节</a>
+  <a href="#flow">程序流程</a>
+  <a href="#setup">开发环境</a>
+  <a href="#flash">固件烧录</a>
+  <a href="#api">Web API</a>
+  <a href="#mqtt">MQTT</a>
+  <a href="#serial">串口命令</a>
+  <a href="#trouble">故障排查</a>
+</nav>
+
+<div class="main">
+
+<div class="hero">
+  <div class="badge">v1.0.0</div>
+  <h1>化工控制实训装置<br><span class="dim">PCT-100-003</span></h1>
+  <p class="sub">基于 ESP32-C3 的智能化工过程控制实训平台，集成传感器采集、逻辑控制、执行驱动、人机交互与物联网通信五大核心模块，适用于职业院校与工业自动化培训场景。</p>
+  <div class="tags">
+    <span>ESP32-C3</span><span>WiFi + BLE</span><span>MQTT</span>
+    <span>DS18B20</span><span>SH1106 OLED</span><span>WS2812B</span>
+  </div>
+</div>
+
+<section id="overview">
+  <div class="section-header">
+    <span class="num">01</span>
+    <h2>产品概述</h2>
+    <p>PCT-100-003 覆盖传感器采集、逻辑控制、执行驱动、人机交互、物联网通信五大教学模块。</p>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>自动控制模式</h3><p>光敏传感器根据环境亮度自动控制照明灯；DS18B20 温度传感器根据阈值自动启停散热风扇，滞回区间避免临界抖动。</p></div>
+    <div class="card"><h3>手动控制模式</h3><p>短按辅助开关循环切换四种状态（全关/仅灯/仅风扇/灯+风扇），长按 2 秒切换自动/手动模式。</p></div>
+    <div class="card"><h3>物联网远程监控</h3><p>WiFi + MQTT 实时上报设备状态，支持远程命令下发控制执行器、切换模式、调节阈值、查询状态、远程重启。</p></div>
+    <div class="card"><h3>本地人机交互</h3><p>SH1106 128&times;64 OLED 中文屏显示全部运行参数；RGB LED 提供 7 种可视化状态反馈；双按键实现完整本地操作。</p></div>
+    <div class="card"><h3>串口命令行</h3><p>9600 baud 串口提供完整命令行：WiFi 扫描/连接/遗忘、MQTT 参数配置、设备 ID 设置等，适合教学。</p></div>
+    <div class="card"><h3>参数持久化存储</h3><p>WiFi 凭据、MQTT 配置、光照/温度阈值、设备 ID 均保存至 Flash（Preferences），断电不丢失。</p></div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="section-header">
+    <span class="num">02</span>
+    <h2>技术规格</h2>
+    <p>硬件参数与电气特性</p>
+  </div>
+  <div class="grid-4">
+    <div class="spec-item"><div class="label">主控</div><div class="value">ESP32-C3</div></div>
+    <div class="spec-item"><div class="label">架构</div><div class="value">RISC-V <small>@160MHz</small></div></div>
+    <div class="spec-item"><div class="label">SRAM</div><div class="value">400KB</div></div>
+    <div class="spec-item"><div class="label">Flash</div><div class="value">4MB</div></div>
+    <div class="spec-item"><div class="label">无线</div><div class="value">WiFi b/g/n <small>+ BLE 5.0</small></div></div>
+    <div class="spec-item"><div class="label">OLED</div><div class="value">SH1106 128x64</div></div>
+    <div class="spec-item"><div class="label">测温</div><div class="value">DS18B20 <small>&#177;0.5&deg;C</small></div></div>
+    <div class="spec-item"><div class="label">测光</div><div class="value">光敏电阻 <small>12-bit ADC</small></div></div>
+    <div class="spec-item"><div class="label">LED 输出</div><div class="value">GPIO 6</div></div>
+    <div class="spec-item"><div class="label">继电器</div><div class="value">GPIO 7</div></div>
+    <div class="spec-item"><div class="label">RGB LED</div><div class="value">WS2812B <small>GPIO 0</small></div></div>
+    <div class="spec-item"><div class="label">按键</div><div class="value">2 &times; GPIO 20/21</div></div>
+    <div class="spec-item"><div class="label">串口</div><div class="value">9600 baud</div></div>
+    <div class="spec-item"><div class="label">I&sup2;C</div><div class="value">800 kHz</div></div>
+    <div class="spec-item"><div class="label">ADC</div><div class="value">12-bit 0~4095</div></div>
+    <div class="spec-item"><div class="label">版本</div><div class="value">v1.0.0</div></div>
+  </div>
+</section>
+
+<section id="pins">
+  <div class="section-header">
+    <span class="num">03</span>
+    <h2>硬件接口定义</h2>
+    <p>ESP32-C3 GPIO 引脚分配说明</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>引脚</th><th>功能</th><th>类型</th><th>外设</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>GPIO 0</td><td>RGB_LED</td><td>输出</td><td>WS2812B</td><td>RGB 状态指示灯</td></tr>
+        <tr><td>GPIO 1</td><td>ADC_IN</td><td>输入</td><td>光敏电阻</td><td>12-bit ADC 光照采集</td></tr>
+        <tr><td>GPIO 4</td><td>I2C_SDA</td><td>双向</td><td>SH1106</td><td>OLED 数据线</td></tr>
+        <tr><td>GPIO 5</td><td>I2C_SCL</td><td>输出</td><td>SH1106</td><td>OLED 时钟线 800kHz</td></tr>
+        <tr><td>GPIO 6</td><td>LED_OUT</td><td>输出</td><td>照明灯</td><td>HIGH=亮</td></tr>
+        <tr><td>GPIO 7</td><td>RELAY</td><td>输出</td><td>继电器</td><td>控制风扇</td></tr>
+        <tr><td>GPIO 10</td><td>ONE_WIRE</td><td>双向</td><td>DS18B20</td><td>温度传感器数据</td></tr>
+        <tr><td>GPIO 20</td><td>KEY1</td><td>输入</td><td>总开关</td><td>系统开/关</td></tr>
+        <tr><td>GPIO 21</td><td>KEY2</td><td>输入</td><td>辅助键</td><td>短按切模式/长按切自动</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">I&sup2;C 地址：SH1106 默认 0x3C &middot; OneWire 需 4.7k&Omega; 上拉</p>
+</section>
+
+<section id="block">
+  <div class="section-header">
+    <span class="num">04</span>
+    <h2>系统架构框图</h2>
+    <p>硬件模块连接关系</p>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1.5rem;text-align:center">
+    <div style="display:inline-block;background:var(--bg3);border:1px solid var(--accent);border-radius:6px;padding:.6rem 1.5rem;font-size:.85rem;font-weight:600;margin-bottom:.5rem">ESP32-C3</div>
+    <div style="font-size:.6rem;color:var(--text3);margin-bottom:1rem">RISC-V 32-bit @160MHz &middot; 400KB SRAM &middot; 4MB Flash</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;max-width:600px;margin:0 auto">
+      <div style="background:rgba(16,185,129,.08);border:1px solid var(--green);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">光敏电阻<br><span style="font-size:.58rem;color:var(--text3)">GPIO 1 ADC</span></div>
+      <div style="background:rgba(16,185,129,.08);border:1px solid var(--green);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">DS18B20<br><span style="font-size:.58rem;color:var(--text3)">GPIO 10 OneWire</span></div>
+      <div style="background:rgba(139,92,246,.08);border:1px solid var(--purple);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">SH1106 OLED<br><span style="font-size:.58rem;color:var(--text3)">GPIO 4/5 I&sup2;C</span></div>
+      <div style="background:rgba(245,158,11,.08);border:1px solid var(--orange);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">LED 照明<br><span style="font-size:.58rem;color:var(--text3)">GPIO 6</span></div>
+      <div style="background:rgba(245,158,11,.08);border:1px solid var(--orange);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">继电器 风扇<br><span style="font-size:.58rem;color:var(--text3)">GPIO 7</span></div>
+      <div style="background:rgba(236,72,153,.08);border:1px solid var(--pink);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">WS2812B RGB<br><span style="font-size:.58rem;color:var(--text3)">GPIO 0</span></div>
+      <div style="background:rgba(239,68,68,.08);border:1px solid var(--red);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">KEY1 / KEY2<br><span style="font-size:.58rem;color:var(--text3)">GPIO 20/21</span></div>
+      <div style="background:rgba(219,97,162,.08);border:1px solid var(--pink);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">WiFi / MQTT<br><span style="font-size:.58rem;color:var(--text3)">47.98.170.180:8081</span></div>
+      <div style="background:rgba(219,97,162,.08);border:1px solid var(--pink);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">UART 串口<br><span style="font-size:.58rem;color:var(--text3)">9600 baud</span></div>
+    </div>
+    <div style="margin-top:.8rem;font-size:.6rem;color:var(--text3)">传感器 &rarr; ESP32-C3 &rarr; 执行器 / OLED / MQTT</div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-header">
+    <span class="num">05</span>
+    <h2>功能详解</h2>
+    <p>工作模式、操作逻辑与状态指示</p>
+  </div>
+
+  <div class="f-block">
+    <span class="tag">KEY1 &middot; GPIO 20</span>
+    <h4>总开关控制</h4>
+    <p>按下 KEY1 开启系统：RGB LED 执行彩虹轮转动画（2 圈）后进入待机，OLED 开始显示运行参数。系统自动进入自动模式，传感器开始采集。再次按下 KEY1 关闭系统：LED 灭、继电器断开、所有输出复位，MQTT 命令中 <code>set_relay</code> 被忽略。</p>
+  </div>
+
+  <div class="f-block">
+    <span class="tag">默认模式</span>
+    <h4>自动模式</h4>
+    <p>系统开启后默认进入自动模式，每 200ms 采集传感器数据：</p>
+    <ul>
+      <li>光照控制：ADC 值低于阈值 (默认 &lt; 1800) 点亮 LED；高于阈值+400 熄灭（滞回防抖）</li>
+      <li>温度控制：DS18B20 超过阈值 (默认 34.0&deg;C) 开风扇；低于阈值-0.5&deg;C 关风扇</li>
+      <li>阈值可通过 MQTT <code>set_threshold</code> 或代码修改并保存至 Flash</li>
+    </ul>
+  </div>
+
+  <div class="f-block">
+    <span class="tag">KEY2 长按 2s</span>
+    <h4>手动模式</h4>
+    <p>自动模式下长按 KEY2 2 秒切换至手动模式。短按 KEY2 循环切换四种执行状态：</p>
+    <ul>
+      <li><strong>状态 0</strong> &mdash; 全关（LED OFF 风扇 OFF）</li>
+      <li><strong>状态 1</strong> &mdash; 仅灯亮（LED ON 风扇 OFF）</li>
+      <li><strong>状态 2</strong> &mdash; 仅风扇（LED OFF 风扇 ON）</li>
+      <li><strong>状态 3</strong> &mdash; 灯+风扇（LED ON 风扇 ON）</li>
+    </ul>
+    <p style="margin-top:.3rem">再次长按 KEY2 2 秒返回自动模式。</p>
+  </div>
+
+  <h3 style="font-size:.85rem;font-weight:600;margin:.8rem 0 .4rem">RGB LED 状态指示</h3>
+  <div class="grid-4">
+    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#ff4444,#880000)"></div><h4>LED+风扇</h4><p>RGB 交替 100ms</p></div>
+    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#ff4444,#880000)"></div><h4>仅 LED</h4><p>RGB 交替 300ms</p></div>
+    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#44ff44,#008800)"></div><h4>仅风扇</h4><p>RGB 循环 500ms</p></div>
+    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#ffaa00,#884400)"></div><h4>WiFi 断</h4><p>红绿闪烁 200ms</p></div>
+    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#4444ff,#000088)"></div><h4>MQTT 断</h4><p>红绿呼吸 500ms</p></div>
+    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#44ff44,#008800)"></div><h4>待机</h4><p>彩虹呼吸 1s</p></div>
+    <div class="rgb-c"><div class="dot" style="background:#222"></div><h4>关机</h4><p>全灭</p></div>
+  </div>
+
+  <h3 style="font-size:.85rem;font-weight:600;margin:.8rem 0 .4rem">OLED 显示布局</h3>
+  <div class="f-block">
+    <p>SH1106 128&times;64，每 200ms 刷新，<code>u8g2_font_wqy12_t_gb2312</code> 中文字体：</p>
+    <ul>
+      <li>第 1 行：WiFi 连接状态 / SSID</li>
+      <li>第 2 行：总闸 ON/OFF + 自动/手动模式</li>
+      <li>第 3 行：光照值 / 光照阈值 (归一化 0~1000)</li>
+      <li>第 4 行：温度值 / 温度阈值 (&deg;C)</li>
+      <li>第 5 行：LED 灯 ON/OFF + 风扇 ON/OFF</li>
+    </ul>
+  </div>
+
+  <h3 style="font-size:.85rem;font-weight:600;margin:.8rem 0 .4rem">FreeRTOS 任务</h3>
+  <div class="grid-2">
+    <div class="card"><h3>WiFi_MQTT_Task</h3><p>栈 8192 字节，周期 5ms。轮询 WiFi 连接保持、MQTT 重连与心跳、状态变化检测与上报。状态变化即时上报 + 每 5 秒周期上报。</p></div>
+    <div class="card"><h3>LED_Color_Task</h3><p>栈 2048 字节，周期 10ms。驱动 RGB LED 动画，7 种状态模式切换，颜色渐变 lerp 插值。</p></div>
+  </div>
+  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">任务间通过 portENTER_CRITICAL 保护共享变量 system_enabled / auto_mode / function_mode</p>
+</section>
+
+<section id="manual">
+  <div class="section-header">
+    <span class="num">06</span>
+    <h2>操作手册</h2>
+    <p>从上电到正常运行的详细步骤</p>
+  </div>
+  <div class="step">
+    <div class="step-i"><div><h4>设备上电</h4><p>连接 USB 供电。RGB LED 执行 3 圈启动动画，串口输出 <code>=== 系统启动 ===</code>。</p></div></div>
+    <div class="step-i"><div><h4>WiFi 配置</h4><p>串口发送 <code>scan</code> 扫描热点，<code>connect &lt;ssid&gt; &lt;pass&gt;</code> 连接。</p></div></div>
+    <div class="step-i"><div><h4>MQTT 配置</h4><p>默认连接 <code>47.98.170.180:8081</code>，串口 <code>mqtt_id &lt;id&gt;</code> 可修改。</p></div></div>
+    <div class="step-i"><div><h4>开启系统</h4><p>按下 KEY1，RGB LED 闪烁后进入待机，OLED 显示数据，默认自动模式。</p></div></div>
+    <div class="step-i"><div><h4>自动运行</h4><p>系统据光照/温度自动控制 LED 与风扇。串口每 1 秒打印日志。</p></div></div>
+    <div class="step-i"><div><h4>切换手动</h4><p>长按 KEY2 2 秒进手动模式。短按 KEY2 循环 0~3 状态。</p></div></div>
+    <div class="step-i"><div><h4>返回自动</h4><p>手动模式下长按 KEY2 2 秒返回自动模式。</p></div></div>
+    <div class="step-i"><div><h4>关闭系统</h4><p>按下 KEY1 关闭总闸。再次按下重新开启。</p></div></div>
+    <div class="step-i"><div><h4>远程控制</h4><p>浏览器访问 <code>http://{设备IP}/api/status</code> 查看状态，<code>/api/system</code> 等接口控制。</p></div></div>
+  </div>
+</section>
+
+<section id="params">
+  <div class="section-header">
+    <span class="num">07</span>
+    <h2>参数调节</h2>
+    <p>光照与温度阈值的取值逻辑与调节方式</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>参数</th><th>默认</th><th>范围</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>光照阈值 (ADC)</td><td>1800</td><td>0~4095</td><td>低于此值判定为暗，点亮 LED</td></tr>
+        <tr><td>光照滞回</td><td>+400</td><td>固定</td><td>高于 (阈值+400) 判定为亮，熄灭 LED</td></tr>
+        <tr><td>光照 (归一化)</td><td>560</td><td>0~1000</td><td>公式：(4095-ADC)*1000/4095，MQTT 使用此值</td></tr>
+        <tr><td>温度阈值</td><td>34.0&deg;C</td><td>-55~125&deg;C</td><td>超过此值开风扇</td></tr>
+        <tr><td>温度滞回</td><td>-0.5&deg;C</td><td>固定</td><td>低于 (阈值-0.5) 关风扇</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">调节方式：MQTT 命令 <code>{"cmd":"set_threshold","temp":35.0,"light":600}</code> 或修改 <code>adc.cpp</code>/<code>tmp.cpp</code> 源码</p>
+</section>
+
+<section id="flow">
+  <div class="section-header">
+    <span class="num">08</span>
+    <h2>程序逻辑流程</h2>
+    <p>主循环与任务调度</p>
+  </div>
+  <div class="code">
+<span class="c">// setup() 初始化顺序</span><br>
+<span class="f">rgb_led_init</span>() &rarr; 启动动画<br>
+<span class="f">exit_init</span>()   &rarr; 按键/LED/继电器/ID<br>
+<span class="f">adc_init</span>()    &rarr; 光敏 ADC + 加载阈值<br>
+<span class="f">tmp_init</span>()    &rarr; DS18B20 + 加载阈值<br>
+<span class="f">oled_init</span>()   &rarr; SH1106 I&sup2;C<br>
+<span class="f">wifi_init</span>()   &rarr; WiFi 连接<br>
+<span class="f">web_init</span>()    &rarr; HTTP Server :80<br>
+<span class="f">mqtt_init</span>()   &rarr; MQTT 客户端<br>
+<span class="f">tasks_init</span>()  &rarr; 创建 FreeRTOS 任务<br><br>
+<span class="c">// loop() 主循环 (delay 10ms)</span><br>
+handle_key1 / handle_key2 / handle_serial<br>
+read_light_sensor / read_temperature<br>
+update_outputs / web_update / oled_update
+  </div>
+
+  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">update_outputs() 决策</h3>
+  <div class="code">
+<span class="k">if</span> (!system_enabled) &rarr; LED(LOW) relay(LOW)   <span class="c">// 全关</span><br>
+<span class="k">else if</span> (auto_mode)  &rarr; LED(get_light_state()) relay(get_fan_state())  <span class="c">// 自动</span><br>
+<span class="k">else</span> &rarr; <span class="k">switch</span>(function_mode) { <span class="k">case</span> <span class="n">0</span>~<span class="n">3</span> }  <span class="c">// 手动</span>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="section-header">
+    <span class="num">09</span>
+    <h2>开发环境搭建</h2>
+    <p>Arduino IDE 配置步骤</p>
+  </div>
+  <div class="step">
+    <div class="step-i"><div><h4>安装 Arduino IDE</h4><p>下载安装 2.x 或 1.8.x 版本。</p></div></div>
+    <div class="step-i"><div><h4>添加 ESP32 支持</h4><p>首选项 &rarr; 附加开发板网址添加 <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code>，安装 esp32 平台包。</p></div></div>
+    <div class="step-i"><div><h4>选择开发板</h4><p>工具 &rarr; 开发板 &rarr; ESP32C3 Dev Module</p></div></div>
+    <div class="step-i"><div><h4>安装库依赖</h4><p><code>U8g2</code> <code>Adafruit NeoPixel</code> <code>OneWire</code> <code>DallasTemperature</code> <code>PubSubClient</code> <code>ArduinoJson</code></p></div></div>
+    <div class="step-i"><div><h4>打开项目</h4><p>打开 <code>PCT_100_003.ino</code>，确认所有 .cpp/.h 在同一目录。</p></div></div>
+    <div class="step-i"><div><h4>编译上传</h4><p>选择端口后点击上传。首次需按住 BOOT 键。</p></div></div>
+  </div>
+</section>
+
+<section id="flash">
+  <div class="section-header">
+    <span class="num">10</span>
+    <h2>固件烧录指南</h2>
+    <p>烧录步骤与项目结构</p>
+  </div>
+  <div class="step">
+    <div class="step-i"><div><h4>连接硬件</h4><p>USB 连接 ESP32-C3，确认串口驱动已安装。</p></div></div>
+    <div class="step-i"><div><h4>进入下载模式</h4><p>按住 BOOT &rarr; 短按 EN &rarr; 松开 BOOT。</p></div></div>
+    <div class="step-i"><div><h4>烧录参数</h4><p>Flash Size 4MB &middot; Partition Scheme Default 4MB &middot; Upload Speed 921600</p></div></div>
+    <div class="step-i"><div><h4>烧录</h4><p>点击上传，编译后自动写入 Flash。完成后自动复位。</p></div></div>
+    <div class="step-i"><div><h4>验证</h4><p>串口输出 <code>=== 系统启动 ===</code> 确认运行正常。</p></div></div>
+  </div>
+  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">项目结构</h3>
+  <div class="code">
+PCT_100_003/<br>
+  <span class="f">PCT_100_003.ino</span>    &larr; 主程序<br>
+  adc.cpp/h  tmp.cpp/h  led.cpp/h<br>
+  relay.cpp/h  key.cpp/h  rgb_led.cpp/h<br>
+  oled.cpp/h  wifi_manager.cpp/h<br>
+  mqtt.cpp/h  web_ui.cpp/h  exit.cpp/h<br>
+  tasks.cpp/h  version.h  bak/
+  </div>
+</section>
+
+<section id="api">
+  <div class="section-header">
+    <span class="num">11</span>
+    <h2>Web API</h2>
+    <p>HTTP Server 端口 80，RESTful 接口</p>
+  </div>
+  <div>
+    <div class="api-row"><span class="method g">GET</span><span class="path">/</span><span class="desc">根路径 "PCT-100-003 OK"</span></div>
+    <div class="api-row"><span class="method g">GET</span><span class="path">/api/status</span><span class="desc">完整状态：system/auto/fn/light/temp/led/fan</span></div>
+    <div class="api-row"><span class="method p">POST</span><span class="path">/api/system</span><span class="desc">切换总开关</span></div>
+    <div class="api-row"><span class="method p">POST</span><span class="path">/api/mode</span><span class="desc">切换自动/手动</span></div>
+    <div class="api-row"><span class="method p">POST</span><span class="path">/api/function?mode=N</span><span class="desc">手动模式设状态 (0~3)</span></div>
+    <div class="api-row"><span class="method p">POST</span><span class="path">/api/led?state=0|1</span><span class="desc">独立控制 LED</span></div>
+    <div class="api-row"><span class="method p">POST</span><span class="path">/api/fan?state=0|1</span><span class="desc">独立控制风扇</span></div>
+    <div class="api-row"><span class="method g">GET</span><span class="path">/api/network</span><span class="desc">网络信息 (SSID/IP/Mask/Gateway)</span></div>
+    <div class="api-row"><span class="method g">GET</span><span class="path">/api/scan</span><span class="desc">扫描 WiFi 热点 JSON</span></div>
+    <div class="api-row"><span class="method p">POST</span><span class="path">/api/wifi_connect?ssid=X&pass=Y</span><span class="desc">连接 WiFi</span></div>
+    <div class="api-row"><span class="method p">POST</span><span class="path">/api/wifi_forget</span><span class="desc">清除 WiFi 配置</span></div>
+  </div>
+  <div class="code" style="margin-top:.5rem">{ <span class="s">"system"</span>:<span class="n">1</span>, <span class="s">"auto"</span>:<span class="n">1</span>, <span class="s">"fn"</span>:<span class="n">0</span>, <span class="s">"light"</span>:<span class="n">2048</span>, <span class="s">"temp"</span>:<span class="n">26.5</span>, <span class="s">"led"</span>:<span class="n">0</span>, <span class="s">"fan"</span>:<span class="n">0</span> }</div>
+</section>
+
+<section id="mqtt">
+  <div class="section-header">
+    <span class="num">12</span>
+    <h2>MQTT 物联网通信</h2>
+    <p>远程监控与控制协议</p>
+  </div>
+  <div class="f-block">
+    <h4>通信架构</h4>
+    <p>Client ID: <code>PCT_{device_id}</code> &middot; 订阅命令主题 &middot; 每 5 秒 + 变化时上报状态</p>
+  </div>
+  <div class="code" style="margin-bottom:.5rem">
+<span class="c">// 默认连接参数</span><br>
+Host: <span class="s">47.98.170.180</span>  Port: <span class="n">8081</span><br>
+User: <span class="s">dzdx_emqx</span>  Pass: <span class="s">Jp4!sQ7$</span><br><br>
+<span class="c">// 主题</span><br>
+上报: <span class="f">chemctrl/{id}/status</span><br>
+订阅: <span class="f">chemctrl/{id}/command</span>
+  </div>
+
+  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">命令格式</h3>
+  <div class="code">
+<span class="c">// 控制执行器 (relay=3 LED, relay=4 风扇)</span><br>
+{ <span class="s">"cmd"</span>:<span class="s">"set_relay"</span>, <span class="s">"relay"</span>:<span class="n">3</span>, <span class="s">"value"</span>:<span class="k">true</span> }<br><br>
+<span class="c">// 切换模式</span><br>
+{ <span class="s">"cmd"</span>:<span class="s">"set_mode"</span>, <span class="s">"mode"</span>:<span class="s">"auto"</span> }<br><br>
+<span class="c">// 设置阈值</span><br>
+{ <span class="s">"cmd"</span>:<span class="s">"set_threshold"</span>, <span class="s">"temp"</span>:<span class="n">35.0</span>, <span class="s">"light"</span>:<span class="n">600</span> }<br><br>
+<span class="c">// 查询状态 / 重启</span><br>
+{ <span class="s">"cmd"</span>:<span class="s">"get_status"</span> } &nbsp; { <span class="s">"cmd"</span>:<span class="s">"reboot"</span> }
+  </div>
+
+  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">状态上报</h3>
+  <div class="code">
+{<br>
+  <span class="s">"temperature"</span>: <span class="n">26.5</span>,<br>
+  <span class="s">"light"</span>: <span class="n">450</span>,<br>
+  <span class="s">"mode"</span>: <span class="s">"auto"</span>,<br>
+  <span class="s">"key1_lock"</span>: <span class="k">true</span>,<br>
+  <span class="s">"relay3"</span>: <span class="k">false</span>,<br>
+  <span class="s">"relay4"</span>: <span class="k">false</span>,<br>
+  <span class="s">"temp_threshold"</span>: <span class="n">34.0</span>,<br>
+  <span class="s">"light_threshold"</span>: <span class="n">560</span><br>
+}
+  </div>
+
+  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">串口管理命令</h3>
+  <div class="cmd-row"><code>mqtt_info</code><span>显示 MQTT 配置与连接状态</span></div>
+  <div class="cmd-row"><code>connectmqtt</code><span>手动连接 MQTT</span></div>
+  <div class="cmd-row"><code>disconnectmqtt</code><span>断开 MQTT</span></div>
+  <div class="cmd-row"><code>forgetmqtt</code><span>清除配置恢复默认</span></div>
+  <div class="cmd-row"><code>mqtt_set host port user pass</code><span>设置 Broker 参数并重连</span></div>
+  <div class="cmd-row"><code>mqtt_id device_id</code><span>设置设备 ID</span></div>
+</section>
+
+<section id="serial">
+  <div class="section-header">
+    <span class="num">13</span>
+    <h2>串口命令行</h2>
+    <p>9600 baud 串口命令参考（输入 help 查看）</p>
+  </div>
+  <div class="cmd-row"><code>help</code><span>打印命令列表</span></div>
+  <div class="cmd-row"><code>scan</code><span>扫描周边 WiFi</span></div>
+  <div class="cmd-row"><code>connect ssid pass</code><span>连接 WiFi</span></div>
+  <div class="cmd-row"><code>forget</code><span>清除已保存 WiFi</span></div>
+  <div class="cmd-row"><code>ip</code><span>显示 WiFi 连接信息</span></div>
+  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">MQTT 命令见上节。所有命令支持 \n 或 \r 换行。</p>
+</section>
+
+<section id="trouble">
+  <div class="section-header">
+    <span class="num">14</span>
+    <h2>故障排查</h2>
+    <p>常见问题与诊断方法</p>
+  </div>
+  <div class="t-row"><div class="q">OLED 无显示</div><div class="a">检查 I&sup2;C 接线 (SDA-GPIO4, SCL-GPIO5) 和供电。串口查看启动错误信息。</div></div>
+  <div class="t-row"><div class="q">WiFi 连接失败</div><div class="a"><code>scan</code> 确认热点可见。检查密码。路由器 MAC 过滤需加 ESP32-C3 地址。<code>forget</code> 后重试。</div></div>
+  <div class="t-row"><div class="q">MQTT 连接失败</div><div class="a"><code>mqtt_info</code> 查看配置。确认 WiFi 已连。检查 Broker 接受 Client ID <code>PCT_{id}</code>。</div></div>
+  <div class="t-row"><div class="q">温度 -127&deg;C</div><div class="a">DS18B20 通信故障。查接线 GPIO10，确认供电。数据线需 4.7k&Omega; 上拉。</div></div>
+  <div class="t-row"><div class="q">光照值恒 0/4095</div><div class="a">ADC 引脚短路或开路。检查光敏电阻分压电路。</div></div>
+  <div class="t-row"><div class="q">RGB LED 不亮</div><div class="a">查 NeoPixel 数据线 GPIO0。WS2812B 通常需 5V 供电。</div></div>
+  <div class="t-row"><div class="q">Web 无法访问</div><div class="a"><code>ip</code> 确认设备 IP。同网段访问。查 <code>HTTP server started</code> 日志。</div></div>
+  <div class="t-row"><div class="q">上传失败</div><div class="a">按住 BOOT 再上传。降速至 115200。换 USB 线。确认开发板选 ESP32-C3。</div></div>
+  <div class="t-row"><div class="q">继电器不动</div><div class="a">查继电器供电。GPIO7 输出 HIGH=开。继电器模块通常需 5V 驱动。</div></div>
+  <div class="t-row"><div class="q">系统重启</div><div class="a">电源需 >500mA。查供电电压。串口监视异常输出。查 WiFi 信号。</div></div>
+</section>
+
+</div>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<footer>
+  <p>PCT-100-003 化工控制实训装置 &middot; 固件 v1.0.0 &middot; Author: litack &middot; 2026</p>
+  <p style="margin-top:.2rem">基于 ESP32-C3 &middot; Arduino Framework</p>
+</footer>
+
+<script>
+// back to top
+window.addEventListener('scroll',function(){document.getElementById('btt').classList.toggle('show',window.scrollY>300)});
+// sidebar active
+var sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',function(){
+  var cur='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  document.querySelectorAll('.sidebar a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+</script>
+</body>
+</html>
