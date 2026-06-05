@@ -3,633 +3,610 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PCT-100-003 化工控制实训装置 - 产品说明书</title>
+<title>PCT-100-003 产品说明书</title>
 <style>
-:root {
-  --bg: #0d1117;
-  --bg2: #161b22;
-  --bg3: #1c2333;
-  --border: #30363d;
-  --text: #e6edf3;
-  --text2: #8b949e;
-  --text3: #6e7681;
-  --accent: #58a6ff;
-  --accent2: #1f6feb;
-  --orange: #d29922;
-  --green: #3fb950;
-  --red: #f85149;
-  --purple: #bc8cff;
-  --pink: #db61a2;
-}
 * { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  font-family:'Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.7;
-  overflow-x:hidden;
-}
+body { font-family:'Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif; background:#ffffff; color:#1a1a2e; line-height:1.8; overflow-x:hidden; font-size:16px; }
 
-/* top nav */
-.top-nav {
+/* top bar */
+.top {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  height:48px; background:rgba(13,17,23,.92); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border);
-  display:flex; align-items:center; padding:0 20px 0 180px;
+  height:52px; background:rgba(255,255,255,.95); backdrop-filter:blur(10px);
+  border-bottom:1px solid #e2e8f0;
+  display:flex; align-items:center; padding:0 24px 0 180px;
 }
-.top-nav .logo { font-size:.9rem; font-weight:700; color:var(--accent); margin-right:auto; }
-.top-nav .logo span { color:var(--text3); font-weight:400; }
+.top .logo { font-size:1rem; font-weight:700; color:#2563eb; margin-right:auto; }
+.top .logo span { color:#94a3b8; font-weight:400; }
+.tabs { display:flex; gap:4px; }
+.tabs button {
+  padding:.4rem 1.2rem; font-size:.85rem; cursor:pointer;
+  border:none; background:transparent; color:#64748b;
+  border-bottom:2px solid transparent; transition:color .15s,border-color .15s;
+  font-family:inherit; border-radius:4px 4px 0 0;
+}
+.tabs button:hover { color:#1e293b; background:#f8fafc; }
+.tabs button.cur { color:#2563eb; border-bottom-color:#2563eb; background:#f0f7ff; }
 
-/* left sidebar */
-.sidebar {
-  position:fixed; top:48px; left:0; bottom:0; z-index:99;
-  width:160px; background:var(--bg2);
-  border-right:1px solid var(--border);
-  padding:.5rem 0; overflow-y:auto;
+/* sidebar */
+.sb {
+  position:fixed; top:52px; left:0; bottom:0; z-index:99;
+  width:170px; background:#f8fafc; border-right:1px solid #e2e8f0;
+  padding:.5rem 0; overflow-y:auto; display:none;
 }
-.sidebar-title {
-  font-size:.65rem; text-transform:uppercase; letter-spacing:.1em;
-  color:var(--text3); padding:.4rem .8rem .2rem; font-weight:500;
+.sb.show { display:block; }
+.sb-t { font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:#94a3b8; padding:.4rem .8rem .2rem; font-weight:600; }
+.sb a {
+  display:block; padding:.28rem .8rem; font-size:.82rem; color:#475569;
+  text-decoration:none; transition:color .12s,background .12s;
+  border-left:3px solid transparent;
 }
-.sidebar a {
-  display:block; padding:.25rem .8rem;
-  font-size:.72rem; color:var(--text2);
-  text-decoration:none; transition:color .15s,background .15s;
-  border-left:2px solid transparent;
-}
-.sidebar a:hover { color:var(--accent); background:rgba(88,166,255,.04); }
-.sidebar a.active { color:var(--accent); border-left-color:var(--accent); background:rgba(88,166,255,.06); }
+.sb a:hover { color:#2563eb; background:#eef2ff; }
+.sb a.cur { color:#2563eb; border-left-color:#2563eb; background:#eef2ff; font-weight:600; }
 
-/* main content */
-.main { margin-left:160px; padding-top:48px; }
+/* main */
+.main { margin-left:170px; padding-top:52px; }
+.tab-page { display:none; }
+.tab-page.cur { display:block; }
 
 /* hero */
 .hero {
-  min-height:50vh; display:flex; flex-direction:column; justify-content:center;
-  padding:4rem 3rem 3rem; position:relative; overflow:hidden;
-  border-bottom:1px solid var(--border);
+  min-height:45vh; display:flex; flex-direction:column; justify-content:center;
+  padding:4rem 3rem 2.5rem; position:relative; overflow:hidden;
+  border-bottom:1px solid #e2e8f0; background:linear-gradient(135deg,#f0f7ff 0%,#ffffff 100%);
 }
-.hero::after {
-  content:''; position:absolute; top:-40%; right:-5%;
-  width:500px; height:500px;
-  background:radial-gradient(circle,rgba(88,166,255,.05) 0%,transparent 70%);
-  pointer-events:none;
-}
-.hero .badge {
-  display:inline-flex; align-items:center; gap:.4rem;
-  padding:.2rem .6rem; border:1px solid var(--accent); border-radius:4px;
-  font-size:.7rem; color:var(--accent); margin-bottom:1.2rem; width:fit-content;
-}
-.hero h1 { font-size:clamp(2rem,4vw,3.5rem); font-weight:800; line-height:1.15; margin-bottom:.5rem; }
-.hero h1 .dim { color:var(--text3); font-weight:300; }
-.hero .sub { font-size:clamp(.9rem,1.3vw,1.05rem); color:var(--text2); max-width:600px; margin:.6rem 0 1.5rem; line-height:1.8; }
+.hero::after { content:''; position:absolute; top:-40%; right:-5%; width:500px; height:500px; background:radial-gradient(circle,rgba(37,99,235,.04) 0%,transparent 70%); pointer-events:none; }
+.hero .badge { display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .7rem; border:1px solid #2563eb; border-radius:6px; font-size:.78rem; color:#2563eb; margin-bottom:1.2rem; width:fit-content; background:#eef2ff; }
+.hero h1 { font-size:clamp(2rem,4vw,3.2rem); font-weight:800; line-height:1.15; margin-bottom:.4rem; color:#0f172a; }
+.hero h1 .dim { color:#94a3b8; font-weight:300; }
+.hero .sub { font-size:clamp(.9rem,1.3vw,1.05rem); color:#475569; max-width:650px; margin:.5rem 0 1.2rem; line-height:1.8; }
 .hero .tags { display:flex; flex-wrap:wrap; gap:.4rem; }
-.hero .tags span {
-  font-size:.68rem; padding:.15rem .5rem; border-radius:3px;
-  background:var(--bg3); border:1px solid var(--border); color:var(--text2);
-}
+.hero .tags span { font-size:.72rem; padding:.15rem .5rem; border-radius:4px; background:#ffffff; border:1px solid #e2e8f0; color:#64748b; }
 
-/* section */
-section { padding:3rem 3rem; border-bottom:1px solid var(--border); }
-.section-header { margin-bottom:2rem; }
-.section-header .num { font-size:.65rem; color:var(--text3); letter-spacing:.1em; display:block; margin-bottom:.2rem; }
-.section-header h2 { font-size:1.3rem; font-weight:700; margin-bottom:.3rem; }
-.section-header p { font-size:.82rem; color:var(--text2); max-width:700px; }
+/* sections */
+section { padding:2.5rem 3rem; border-bottom:1px solid #e2e8f0; }
+.sh { margin-bottom:1.5rem; }
+.sh .num { font-size:.68rem; color:#94a3b8; letter-spacing:.1em; display:block; margin-bottom:.15rem; font-weight:600; }
+.sh h2 { font-size:1.3rem; font-weight:700; margin-bottom:.25rem; color:#0f172a; }
+.sh p { font-size:.85rem; color:#64748b; max-width:700px; }
 
-/* grid */
 .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.8rem; }
 .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.6rem; }
-.card {
-  background:var(--bg2); border:1px solid var(--border); border-radius:6px;
-  padding:1.2rem; transition:border-color .2s;
-}
-.card:hover { border-color:var(--accent2); }
-.card h3 { font-size:.85rem; font-weight:600; margin-bottom:.3rem; }
-.card p { font-size:.78rem; color:var(--text2); line-height:1.6; }
+.card { background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1.2rem; transition:border-color .2s,box-shadow .2s; }
+.card:hover { border-color:#93c5fd; box-shadow:0 2px 8px rgba(37,99,235,.06); }
+.card h3 { font-size:.88rem; font-weight:600; margin-bottom:.25rem; color:#0f172a; }
+.card p { font-size:.8rem; color:#475569; line-height:1.7; }
+.card .ic { font-size:1.4rem; margin-bottom:.35rem; }
 
-/* specs */
-.spec-item { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:.8rem; text-align:center; }
-.spec-item .label { font-size:.6rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text3); margin-bottom:.15rem; }
-.spec-item .value { font-size:.85rem; font-weight:600; }
-.spec-item .value small { font-weight:400; color:var(--text2); font-size:.7rem; }
+.sp { background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:.75rem; text-align:center; }
+.sp .l { font-size:.62rem; text-transform:uppercase; letter-spacing:.08em; color:#94a3b8; margin-bottom:.15rem; }
+.sp .v { font-size:.85rem; font-weight:600; color:#0f172a; }
+.sp .v small { font-weight:400; color:#64748b; font-size:.68rem; }
 
-/* tables */
-.table-wrap { overflow-x:auto; margin:.5rem 0; }
-table { width:100%; border-collapse:collapse; font-size:.78rem; }
-th { text-align:left; padding:.4rem .6rem; background:var(--bg3); border-bottom:2px solid var(--accent); color:var(--accent); font-weight:600; white-space:nowrap; }
-td { padding:.35rem .6rem; border-bottom:1px solid var(--border); color:var(--text2); }
-td:first-child { font-weight:500; color:var(--text); }
-tr:hover td { background:rgba(88,166,255,.02); }
+.tw { overflow-x:auto; margin:.4rem 0; }
+table { width:100%; border-collapse:collapse; font-size:.82rem; }
+th { text-align:left; padding:.4rem .6rem; background:#f1f5f9; border-bottom:2px solid #2563eb; color:#2563eb; font-weight:600; white-space:nowrap; }
+td { padding:.35rem .6rem; border-bottom:1px solid #e2e8f0; color:#475569; }
+td:first-child { font-weight:500; color:#0f172a; }
+tr:hover td { background:#f8fafc; }
 
-/* feature block */
-.f-block { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:1.2rem; margin-bottom:.8rem; }
-.f-block .tag { display:inline-block; font-size:.62rem; padding:.1rem .4rem; border-radius:3px; background:rgba(88,166,255,.1); color:var(--accent); margin-bottom:.3rem; }
-.f-block h4 { font-size:.85rem; font-weight:600; margin-bottom:.2rem; }
-.f-block p, .f-block li { font-size:.78rem; color:var(--text2); line-height:1.7; }
-.f-block ul { list-style:none; margin-top:.3rem; }
-.f-block ul li { padding:.1rem 0 .1rem .8rem; position:relative; }
-.f-block ul li::before { content:'-'; position:absolute; left:0; color:var(--accent); }
+.fb { background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1.1rem; margin-bottom:.6rem; }
+.fb .tag { display:inline-block; font-size:.65rem; padding:.12rem .4rem; border-radius:4px; background:#eef2ff; color:#2563eb; margin-bottom:.25rem; font-weight:600; }
+.fb h4 { font-size:.88rem; font-weight:600; margin-bottom:.15rem; color:#0f172a; }
+.fb p, .fb li { font-size:.8rem; color:#475569; line-height:1.7; }
+.fb ul { list-style:none; margin-top:.25rem; }
+.fb ul li { padding:.1rem 0 .1rem .8rem; position:relative; }
+.fb ul li::before { content:'-'; position:absolute; left:0; color:#2563eb; font-weight:700; }
 
-/* code */
-code { font-family:'Courier New',Consolas,monospace; }
-.code {
-  background:#060a12; border:1px solid var(--border); border-radius:6px;
-  padding:.8rem; font-size:.72rem; line-height:1.7; overflow-x:auto;
-  color:var(--text2); margin:.5rem 0;
-}
-.code .c { color:var(--text3); }
-.code .k { color:var(--purple); }
-.code .s { color:var(--green); }
-.code .n { color:var(--orange); }
-.code .f { color:var(--accent); }
+code { font-family:'Courier New',Consolas,monospace; background:#f1f5f9; padding:.08rem .35rem; border-radius:3px; font-size:.9em; color:#1e40af; }
+.cd { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:.8rem; font-size:.78rem; line-height:1.8; overflow-x:auto; color:#334155; margin:.5rem 0; }
+.cd .c { color:#94a3b8; }
+.cd .k { color:#7c3aed; font-weight:600; }
+.cd .s { color:#059669; }
+.cd .n { color:#d97706; }
+.cd .f { color:#2563eb; }
 
-/* api */
-.api-row { display:grid; grid-template-columns:50px 180px 1fr; gap:.4rem; padding:.35rem .6rem; border-radius:4px; background:var(--bg2); border:1px solid var(--border); align-items:center; font-size:.76rem; margin-bottom:.25rem; }
-.api-row .method { font-size:.6rem; font-weight:700; padding:.1rem .3rem; border-radius:3px; text-align:center; }
-.api-row .method.g { background:rgba(63,185,80,.15); color:var(--green); }
-.api-row .method.p { background:rgba(88,166,255,.15); color:var(--accent); }
-.api-row .path { color:var(--text); }
-.api-row .desc { color:var(--text2); font-size:.74rem; }
-@media(max-width:650px){ .api-row{grid-template-columns:45px 1fr} .api-row .desc{grid-column:1/-1} }
+.ar { display:grid; grid-template-columns:50px 180px 1fr; gap:.4rem; padding:.35rem .6rem; border-radius:6px; background:#ffffff; border:1px solid #e2e8f0; align-items:center; font-size:.8rem; margin-bottom:.25rem; }
+.ar .m { font-size:.62rem; font-weight:700; padding:.12rem .3rem; border-radius:4px; text-align:center; width:fit-content; }
+.ar .m.g { background:#ecfdf5; color:#059669; }
+.ar .m.p { background:#eef2ff; color:#2563eb; }
+.ar .p { color:#0f172a; font-weight:500; }
+.ar .d { color:#475569; font-size:.78rem; }
+@media(max-width:650px){ .ar{grid-template-columns:45px 1fr} .ar .d{grid-column:1/-1} }
 
-/* cmd */
-.cmd-row { display:grid; grid-template-columns:200px 1fr; gap:.6rem; padding:.3rem .6rem; border-radius:4px; background:var(--bg2); border:1px solid var(--border); align-items:center; font-size:.76rem; margin-bottom:.25rem; }
-.cmd-row code { color:var(--accent); font-size:.72rem; }
-.cmd-row span { color:var(--text2); }
-@media(max-width:600px){ .cmd-row{grid-template-columns:1fr;gap:.15rem} }
+.cr { display:grid; grid-template-columns:200px 1fr; gap:.5rem; padding:.3rem .6rem; border-radius:6px; background:#ffffff; border:1px solid #e2e8f0; align-items:center; font-size:.8rem; margin-bottom:.25rem; }
+.cr code { color:#1e40af; font-size:.78rem; }
+.cr span { color:#475569; }
+@media(max-width:600px){ .cr{grid-template-columns:1fr;gap:.15rem} }
 
-/* step */
-.step { counter-reset:s; display:flex; flex-direction:column; gap:.6rem; }
-.step-i { display:flex; gap:.8rem; align-items:flex-start; padding:.8rem 1rem; background:var(--bg2); border:1px solid var(--border); border-radius:6px; }
-.step-i::before { counter-increment:s; content:counter(s); font-size:.7rem; font-weight:700; color:var(--accent); background:rgba(88,166,255,.1); width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.step-i h4 { font-size:.8rem; font-weight:600; margin-bottom:.1rem; }
-.step-i p { font-size:.75rem; color:var(--text2); line-height:1.5; }
-.step-i code { font-size:.7rem; color:var(--accent); background:rgba(88,166,255,.06); padding:.05rem .25rem; border-radius:2px; }
+.st { counter-reset:s; display:flex; flex-direction:column; gap:.6rem; }
+.st-i { display:flex; gap:.8rem; align-items:flex-start; padding:.8rem 1rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; }
+.st-i::before { counter-increment:s; content:counter(s); font-size:.7rem; font-weight:700; color:#2563eb; background:#eef2ff; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.st-i h4 { font-size:.85rem; font-weight:600; margin-bottom:.1rem; color:#0f172a; }
+.st-i p { font-size:.78rem; color:#475569; line-height:1.5; }
+.st-i code { font-size:.75rem; }
 
-/* rgb */
-.rgb-c { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:.8rem; text-align:center; }
-.rgb-c .dot { width:24px; height:24px; border-radius:50%; margin:0 auto .3rem; border:1px solid var(--border); }
-.rgb-c h4 { font-size:.72rem; font-weight:600; }
-.rgb-c p { font-size:.62rem; color:var(--text3); }
+.rc { background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:.75rem; text-align:center; }
+.rc .dot { width:24px; height:24px; border-radius:50%; margin:0 auto .3rem; border:1px solid #e2e8f0; }
+.rc h4 { font-size:.75rem; font-weight:600; color:#0f172a; }
+.rc p { font-size:.65rem; color:#64748b; }
 
-/* trouble */
-.t-row { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:.8rem; display:grid; grid-template-columns:1fr 1.5fr; gap:.6rem; margin-bottom:.4rem; }
-.t-row .q { font-size:.78rem; font-weight:600; color:var(--red); }
-.t-row .q::before { content:'! '; }
-.t-row .a { font-size:.74rem; color:var(--text2); }
-.t-row .a code { color:var(--accent); font-size:.7rem; }
-@media(max-width:600px){ .t-row{grid-template-columns:1fr} }
+.tr { background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:.8rem 1rem; display:grid; grid-template-columns:1fr 1.5fr; gap:.6rem; margin-bottom:.4rem; }
+.tr .q { font-size:.8rem; font-weight:600; color:#dc2626; }
+.tr .q::before { content:'! '; }
+.tr .a { font-size:.78rem; color:#475569; }
+.tr .a code { font-size:.75rem; }
+@media(max-width:600px){ .tr{grid-template-columns:1fr} }
 
-/* back to top */
-#btt {
-  position:fixed; bottom:24px; right:24px; z-index:100;
-  width:36px; height:36px; border-radius:6px;
-  background:var(--bg3); border:1px solid var(--border);
-  color:var(--text2); font-size:1rem; cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  transition:color .15s,border-color .15s; opacity:0; pointer-events:none;
-}
-#btt.show { opacity:1; pointer-events:auto; }
-#btt:hover { color:var(--accent); border-color:var(--accent); }
+#btt { position:fixed; bottom:24px; right:24px; z-index:100; width:38px; height:38px; border-radius:8px; background:#ffffff; border:1px solid #e2e8f0; color:#64748b; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:color .15s,border-color .15s,box-shadow .15s; opacity:0; pointer-events:none; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+#btt.sh { opacity:1; pointer-events:auto; }
+#btt:hover { color:#2563eb; border-color:#2563eb; box-shadow:0 2px 12px rgba(37,99,235,.12); }
 
-/* footer */
-footer { padding:1.5rem 3rem 1.5rem 160px; text-align:center; color:var(--text3); font-size:.72rem; border-top:1px solid var(--border); }
+footer { padding:1.5rem 3rem 1.5rem 180px; text-align:center; color:#94a3b8; font-size:.75rem; border-top:1px solid #e2e8f0; }
 </style>
 </head>
 <body>
 
-<nav class="top-nav">
+<nav class="top">
   <div class="logo">PCT<span>-100-003</span></div>
+  <div class="tabs">
+    <button class="cur" data-tab="0">产品说明书</button>
+    <button data-tab="1">博物馆</button>
+    <button data-tab="2">学校简介</button>
+  </div>
 </nav>
 
-<nav class="sidebar">
-  <div class="sidebar-title">目录</div>
-  <a href="#overview" class="active">产品概述</a>
-  <a href="#specs">技术规格</a>
-  <a href="#pins">硬件接口</a>
-  <a href="#block">系统框图</a>
-  <a href="#features">功能详解</a>
-  <a href="#manual">操作手册</a>
-  <a href="#params">参数调节</a>
-  <a href="#flow">程序流程</a>
-  <a href="#setup">开发环境</a>
-  <a href="#flash">固件烧录</a>
-  <a href="#api">Web API</a>
-  <a href="#mqtt">MQTT</a>
-  <a href="#serial">串口命令</a>
-  <a href="#trouble">故障排查</a>
+<!-- sidebar for tab 0 -->
+<nav class="sb show" id="sb0">
+  <div class="sb-t">目录</div>
+  <a href="#o0" class="cur">产品概述</a>
+  <a href="#s0">技术规格</a>
+  <a href="#p0">硬件接口</a>
+  <a href="#b0">系统框图</a>
+  <a href="#f0">功能详解</a>
+  <a href="#m0">操作手册</a>
+  <a href="#pr0">参数调节</a>
+  <a href="#fl0">程序流程</a>
+  <a href="#se0">开发环境</a>
+  <a href="#a0">Web API</a>
+  <a href="#q0">MQTT</a>
+  <a href="#sr0">串口命令</a>
+  <a href="#t0">故障排查</a>
+</nav>
+
+<!-- sidebar for tab 1 -->
+<nav class="sb" id="sb1">
+  <div class="sb-t">博物馆</div>
+  <a href="#o1" class="cur">概览</a>
+  <a href="#h1">展厅特色</a>
+  <a href="#c1">镇馆之宝</a>
+  <a href="#e1">科普教育</a>
+  <a href="#i1">参观信息</a>
+  <a href="#v1">虚拟展厅</a>
+</nav>
+
+<!-- sidebar for tab 2 -->
+<nav class="sb" id="sb2">
+  <div class="sb-t">学校简介</div>
+  <a href="#o2" class="cur">学校概况</a>
+  <a href="#h2">历史沿革</a>
+  <a href="#c2">院系设置</a>
+  <a href="#r2">学科科研</a>
+  <a href="#c22">校园文化</a>
+  <a href="#i2">招生就业</a>
+  <a href="#v2">校区导览</a>
 </nav>
 
 <div class="main">
 
+<!-- ==================== TAB 0: 产品说明书 ==================== -->
+<div class="tab-page cur" id="tab0">
+
 <div class="hero">
   <div class="badge">v1.0.0</div>
   <h1>化工控制实训装置<br><span class="dim">PCT-100-003</span></h1>
-  <p class="sub">基于 ESP32-C3 的智能化工过程控制实训平台，集成传感器采集、逻辑控制、执行驱动、人机交互与物联网通信五大核心模块，适用于职业院校与工业自动化培训场景。</p>
+  <p class="sub">基于 ESP32-C3 的智能化工过程控制实训平台，集成传感采集、逻辑控制、执行驱动、人机交互与物联网通信。</p>
   <div class="tags">
-    <span>ESP32-C3</span><span>WiFi + BLE</span><span>MQTT</span>
-    <span>DS18B20</span><span>SH1106 OLED</span><span>WS2812B</span>
+    <span>ESP32-C3</span><span>WiFi+BLE</span><span>MQTT</span><span>DS18B20</span><span>SH1106</span><span>WS2812B</span>
   </div>
 </div>
 
-<section id="overview">
-  <div class="section-header">
-    <span class="num">01</span>
-    <h2>产品概述</h2>
-    <p>PCT-100-003 覆盖传感器采集、逻辑控制、执行驱动、人机交互、物联网通信五大教学模块。</p>
-  </div>
+<section id="o0">
+  <div class="sh"><span class="num">01</span><h2>产品概述</h2><p>覆盖传感器采集、逻辑控制、执行驱动、人机交互、物联网通信五大教学模块。</p></div>
   <div class="grid-2">
-    <div class="card"><h3>自动控制模式</h3><p>光敏传感器根据环境亮度自动控制照明灯；DS18B20 温度传感器根据阈值自动启停散热风扇，滞回区间避免临界抖动。</p></div>
-    <div class="card"><h3>手动控制模式</h3><p>短按辅助开关循环切换四种状态（全关/仅灯/仅风扇/灯+风扇），长按 2 秒切换自动/手动模式。</p></div>
-    <div class="card"><h3>物联网远程监控</h3><p>WiFi + MQTT 实时上报设备状态，支持远程命令下发控制执行器、切换模式、调节阈值、查询状态、远程重启。</p></div>
-    <div class="card"><h3>本地人机交互</h3><p>SH1106 128&times;64 OLED 中文屏显示全部运行参数；RGB LED 提供 7 种可视化状态反馈；双按键实现完整本地操作。</p></div>
-    <div class="card"><h3>串口命令行</h3><p>9600 baud 串口提供完整命令行：WiFi 扫描/连接/遗忘、MQTT 参数配置、设备 ID 设置等，适合教学。</p></div>
-    <div class="card"><h3>参数持久化存储</h3><p>WiFi 凭据、MQTT 配置、光照/温度阈值、设备 ID 均保存至 Flash（Preferences），断电不丢失。</p></div>
+    <div class="card"><h3>自动控制模式</h3><p>光敏传感器根据环境亮度自动控制照明灯；DS18B20 温度传感器根据阈值自动启停风扇，滞回区间防抖。</p></div>
+    <div class="card"><h3>手动控制模式</h3><p>短按辅助开关循环切换四种状态，长按 2 秒切换自动/手动模式。</p></div>
+    <div class="card"><h3>物联网远程监控</h3><p>WiFi+MQTT 实时上报状态，支持远程命令下发控制执行器、切换模式、调节阈值。</p></div>
+    <div class="card"><h3>本地人机交互</h3><p>SH1106 OLED 中文屏显示全部参数；RGB LED 提供 7 种状态反馈；双按键操作。</p></div>
+    <div class="card"><h3>串口命令行</h3><p>9600 baud 串口：WiFi 扫描/连接/遗忘、MQTT 配置、设备 ID 设置。</p></div>
+    <div class="card"><h3>参数持久化</h3><p>WiFi 凭据、MQTT 配置、阈值、设备 ID 均保存至 Flash，断电不丢失。</p></div>
   </div>
 </section>
 
-<section id="specs">
-  <div class="section-header">
-    <span class="num">02</span>
-    <h2>技术规格</h2>
-    <p>硬件参数与电气特性</p>
-  </div>
+<section id="s0">
+  <div class="sh"><span class="num">02</span><h2>技术规格</h2></div>
   <div class="grid-4">
-    <div class="spec-item"><div class="label">主控</div><div class="value">ESP32-C3</div></div>
-    <div class="spec-item"><div class="label">架构</div><div class="value">RISC-V <small>@160MHz</small></div></div>
-    <div class="spec-item"><div class="label">SRAM</div><div class="value">400KB</div></div>
-    <div class="spec-item"><div class="label">Flash</div><div class="value">4MB</div></div>
-    <div class="spec-item"><div class="label">无线</div><div class="value">WiFi b/g/n <small>+ BLE 5.0</small></div></div>
-    <div class="spec-item"><div class="label">OLED</div><div class="value">SH1106 128x64</div></div>
-    <div class="spec-item"><div class="label">测温</div><div class="value">DS18B20 <small>&#177;0.5&deg;C</small></div></div>
-    <div class="spec-item"><div class="label">测光</div><div class="value">光敏电阻 <small>12-bit ADC</small></div></div>
-    <div class="spec-item"><div class="label">LED 输出</div><div class="value">GPIO 6</div></div>
-    <div class="spec-item"><div class="label">继电器</div><div class="value">GPIO 7</div></div>
-    <div class="spec-item"><div class="label">RGB LED</div><div class="value">WS2812B <small>GPIO 0</small></div></div>
-    <div class="spec-item"><div class="label">按键</div><div class="value">2 &times; GPIO 20/21</div></div>
-    <div class="spec-item"><div class="label">串口</div><div class="value">9600 baud</div></div>
-    <div class="spec-item"><div class="label">I&sup2;C</div><div class="value">800 kHz</div></div>
-    <div class="spec-item"><div class="label">ADC</div><div class="value">12-bit 0~4095</div></div>
-    <div class="spec-item"><div class="label">版本</div><div class="value">v1.0.0</div></div>
+    <div class="sp"><div class="l">主控</div><div class="v">ESP32-C3</div></div>
+    <div class="sp"><div class="l">架构</div><div class="v">RISC-V <small>160MHz</small></div></div>
+    <div class="sp"><div class="l">SRAM</div><div class="v">400KB</div></div>
+    <div class="sp"><div class="l">Flash</div><div class="v">4MB</div></div>
+    <div class="sp"><div class="l">无线</div><div class="v">WiFi b/g/n <small>+BLE 5.0</small></div></div>
+    <div class="sp"><div class="l">OLED</div><div class="v">SH1106 128x64</div></div>
+    <div class="sp"><div class="l">测温</div><div class="v">DS18B20 <small>&#177;0.5&deg;C</small></div></div>
+    <div class="sp"><div class="l">测光</div><div class="v">光敏电阻 <small>12-bit ADC</small></div></div>
+    <div class="sp"><div class="l">LED</div><div class="v">GPIO 6</div></div>
+    <div class="sp"><div class="l">继电器</div><div class="v">GPIO 7</div></div>
+    <div class="sp"><div class="l">RGB LED</div><div class="v">WS2812B</div></div>
+    <div class="sp"><div class="l">按键</div><div class="v">2x GPIO 20/21</div></div>
+    <div class="sp"><div class="l">串口</div><div class="v">9600 baud</div></div>
+    <div class="sp"><div class="l">I&sup2;C</div><div class="v">800 kHz</div></div>
+    <div class="sp"><div class="l">ADC</div><div class="v">12-bit 0~4095</div></div>
+    <div class="sp"><div class="l">版本</div><div class="v">v1.0.0</div></div>
   </div>
 </section>
 
-<section id="pins">
-  <div class="section-header">
-    <span class="num">03</span>
-    <h2>硬件接口定义</h2>
-    <p>ESP32-C3 GPIO 引脚分配说明</p>
-  </div>
-  <div class="table-wrap">
+<section id="p0">
+  <div class="sh"><span class="num">03</span><h2>硬件接口定义</h2></div>
+  <div class="tw">
     <table>
       <thead><tr><th>引脚</th><th>功能</th><th>类型</th><th>外设</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>GPIO 0</td><td>RGB_LED</td><td>输出</td><td>WS2812B</td><td>RGB 状态指示灯</td></tr>
+        <tr><td>GPIO 0</td><td>RGB_LED</td><td>输出</td><td>WS2812B</td><td>状态指示灯</td></tr>
         <tr><td>GPIO 1</td><td>ADC_IN</td><td>输入</td><td>光敏电阻</td><td>12-bit ADC 光照采集</td></tr>
         <tr><td>GPIO 4</td><td>I2C_SDA</td><td>双向</td><td>SH1106</td><td>OLED 数据线</td></tr>
         <tr><td>GPIO 5</td><td>I2C_SCL</td><td>输出</td><td>SH1106</td><td>OLED 时钟线 800kHz</td></tr>
         <tr><td>GPIO 6</td><td>LED_OUT</td><td>输出</td><td>照明灯</td><td>HIGH=亮</td></tr>
         <tr><td>GPIO 7</td><td>RELAY</td><td>输出</td><td>继电器</td><td>控制风扇</td></tr>
-        <tr><td>GPIO 10</td><td>ONE_WIRE</td><td>双向</td><td>DS18B20</td><td>温度传感器数据</td></tr>
+        <tr><td>GPIO 10</td><td>ONE_WIRE</td><td>双向</td><td>DS18B20</td><td>温度传感器</td></tr>
         <tr><td>GPIO 20</td><td>KEY1</td><td>输入</td><td>总开关</td><td>系统开/关</td></tr>
         <tr><td>GPIO 21</td><td>KEY2</td><td>输入</td><td>辅助键</td><td>短按切模式/长按切自动</td></tr>
       </tbody>
     </table>
   </div>
-  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">I&sup2;C 地址：SH1106 默认 0x3C &middot; OneWire 需 4.7k&Omega; 上拉</p>
 </section>
 
-<section id="block">
-  <div class="section-header">
-    <span class="num">04</span>
-    <h2>系统架构框图</h2>
-    <p>硬件模块连接关系</p>
-  </div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1.5rem;text-align:center">
-    <div style="display:inline-block;background:var(--bg3);border:1px solid var(--accent);border-radius:6px;padding:.6rem 1.5rem;font-size:.85rem;font-weight:600;margin-bottom:.5rem">ESP32-C3</div>
-    <div style="font-size:.6rem;color:var(--text3);margin-bottom:1rem">RISC-V 32-bit @160MHz &middot; 400KB SRAM &middot; 4MB Flash</div>
-    <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;max-width:600px;margin:0 auto">
-      <div style="background:rgba(16,185,129,.08);border:1px solid var(--green);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">光敏电阻<br><span style="font-size:.58rem;color:var(--text3)">GPIO 1 ADC</span></div>
-      <div style="background:rgba(16,185,129,.08);border:1px solid var(--green);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">DS18B20<br><span style="font-size:.58rem;color:var(--text3)">GPIO 10 OneWire</span></div>
-      <div style="background:rgba(139,92,246,.08);border:1px solid var(--purple);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">SH1106 OLED<br><span style="font-size:.58rem;color:var(--text3)">GPIO 4/5 I&sup2;C</span></div>
-      <div style="background:rgba(245,158,11,.08);border:1px solid var(--orange);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">LED 照明<br><span style="font-size:.58rem;color:var(--text3)">GPIO 6</span></div>
-      <div style="background:rgba(245,158,11,.08);border:1px solid var(--orange);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">继电器 风扇<br><span style="font-size:.58rem;color:var(--text3)">GPIO 7</span></div>
-      <div style="background:rgba(236,72,153,.08);border:1px solid var(--pink);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">WS2812B RGB<br><span style="font-size:.58rem;color:var(--text3)">GPIO 0</span></div>
-      <div style="background:rgba(239,68,68,.08);border:1px solid var(--red);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">KEY1 / KEY2<br><span style="font-size:.58rem;color:var(--text3)">GPIO 20/21</span></div>
-      <div style="background:rgba(219,97,162,.08);border:1px solid var(--pink);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">WiFi / MQTT<br><span style="font-size:.58rem;color:var(--text3)">47.98.170.180:8081</span></div>
-      <div style="background:rgba(219,97,162,.08);border:1px solid var(--pink);border-radius:4px;padding:.35rem .7rem;font-size:.68rem">UART 串口<br><span style="font-size:.58rem;color:var(--text3)">9600 baud</span></div>
+<section id="b0">
+  <div class="sh"><span class="num">04</span><h2>系统架构框图</h2></div>
+  <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:1.2rem;text-align:center">
+    <div style="display:inline-block;background:#eef2ff;border:1px solid #2563eb;border-radius:6px;padding:.5rem 1.2rem;font-size:.85rem;font-weight:600;margin-bottom:.4rem;color:#1e40af">ESP32-C3</div>
+    <div style="font-size:.6rem;color:#94a3b8;margin-bottom:.8rem">RISC-V @160MHz &middot; 400KB SRAM &middot; 4MB Flash</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-width:550px;margin:0 auto">
+      <div style="background:#ecfdf5;border:1px solid #10b981;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#065f46">光敏电阻<br><span style="font-size:.58rem;color:#6b7280">GPIO1 ADC</span></div>
+      <div style="background:#ecfdf5;border:1px solid #10b981;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#065f46">DS18B20<br><span style="font-size:.58rem;color:#6b7280">GPIO10</span></div>
+      <div style="background:#f5f3ff;border:1px solid #8b5cf6;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#5b21b6">SH1106 OLED<br><span style="font-size:.58rem;color:#6b7280">I&sup2;C</span></div>
+      <div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#92400e">LED<br><span style="font-size:.58rem;color:#6b7280">GPIO6</span></div>
+      <div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#92400e">继电器<br><span style="font-size:.58rem;color:#6b7280">GPIO7</span></div>
+      <div style="background:#fdf2f8;border:1px solid #ec4899;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#9d174d">WS2812B<br><span style="font-size:.58rem;color:#6b7280">GPIO0</span></div>
+      <div style="background:#fef2f2;border:1px solid #ef4444;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#991b1b">KEY1/2<br><span style="font-size:.58rem;color:#6b7280">GPIO20/21</span></div>
+      <div style="background:#fdf2f8;border:1px solid #ec4899;border-radius:4px;padding:.3rem .6rem;font-size:.7rem;color:#9d174d">MQTT<br><span style="font-size:.58rem;color:#6b7280">47.98.170.180</span></div>
     </div>
-    <div style="margin-top:.8rem;font-size:.6rem;color:var(--text3)">传感器 &rarr; ESP32-C3 &rarr; 执行器 / OLED / MQTT</div>
   </div>
 </section>
 
-<section id="features">
-  <div class="section-header">
-    <span class="num">05</span>
-    <h2>功能详解</h2>
-    <p>工作模式、操作逻辑与状态指示</p>
-  </div>
-
-  <div class="f-block">
-    <span class="tag">KEY1 &middot; GPIO 20</span>
-    <h4>总开关控制</h4>
-    <p>按下 KEY1 开启系统：RGB LED 执行彩虹轮转动画（2 圈）后进入待机，OLED 开始显示运行参数。系统自动进入自动模式，传感器开始采集。再次按下 KEY1 关闭系统：LED 灭、继电器断开、所有输出复位，MQTT 命令中 <code>set_relay</code> 被忽略。</p>
-  </div>
-
-  <div class="f-block">
-    <span class="tag">默认模式</span>
-    <h4>自动模式</h4>
-    <p>系统开启后默认进入自动模式，每 200ms 采集传感器数据：</p>
-    <ul>
-      <li>光照控制：ADC 值低于阈值 (默认 &lt; 1800) 点亮 LED；高于阈值+400 熄灭（滞回防抖）</li>
-      <li>温度控制：DS18B20 超过阈值 (默认 34.0&deg;C) 开风扇；低于阈值-0.5&deg;C 关风扇</li>
-      <li>阈值可通过 MQTT <code>set_threshold</code> 或代码修改并保存至 Flash</li>
-    </ul>
-  </div>
-
-  <div class="f-block">
-    <span class="tag">KEY2 长按 2s</span>
-    <h4>手动模式</h4>
-    <p>自动模式下长按 KEY2 2 秒切换至手动模式。短按 KEY2 循环切换四种执行状态：</p>
-    <ul>
-      <li><strong>状态 0</strong> &mdash; 全关（LED OFF 风扇 OFF）</li>
-      <li><strong>状态 1</strong> &mdash; 仅灯亮（LED ON 风扇 OFF）</li>
-      <li><strong>状态 2</strong> &mdash; 仅风扇（LED OFF 风扇 ON）</li>
-      <li><strong>状态 3</strong> &mdash; 灯+风扇（LED ON 风扇 ON）</li>
-    </ul>
-    <p style="margin-top:.3rem">再次长按 KEY2 2 秒返回自动模式。</p>
-  </div>
-
-  <h3 style="font-size:.85rem;font-weight:600;margin:.8rem 0 .4rem">RGB LED 状态指示</h3>
+<section id="f0">
+  <div class="sh"><span class="num">05</span><h2>功能详解</h2></div>
+  <div class="fb"><span class="tag">KEY1</span><h4>总开关控制</h4><p>按下 KEY1 开启系统，RGB LED 闪烁后进入待机。再次按下关闭，所有输出复位。</p></div>
+  <div class="fb"><span class="tag">默认</span><h4>自动模式</h4><p>光照低于阈值亮灯，高于阈值+400灭灯。温度超阈值开风扇，低于阈值-0.5关风扇。</p></div>
+  <div class="fb"><span class="tag">KEY2 长按</span><h4>手动模式</h4><p>长按 2s 切换手动，短按循环 0-全关 / 1-仅灯 / 2-仅风扇 / 3-灯+风扇。</p></div>
+  <h3 style="font-size:.8rem;font-weight:600;margin:.6rem 0 .3rem">RGB LED 指示</h3>
   <div class="grid-4">
-    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#ff4444,#880000)"></div><h4>LED+风扇</h4><p>RGB 交替 100ms</p></div>
-    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#ff4444,#880000)"></div><h4>仅 LED</h4><p>RGB 交替 300ms</p></div>
-    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#44ff44,#008800)"></div><h4>仅风扇</h4><p>RGB 循环 500ms</p></div>
-    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#ffaa00,#884400)"></div><h4>WiFi 断</h4><p>红绿闪烁 200ms</p></div>
-    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#4444ff,#000088)"></div><h4>MQTT 断</h4><p>红绿呼吸 500ms</p></div>
-    <div class="rgb-c"><div class="dot" style="background:linear-gradient(135deg,#44ff44,#008800)"></div><h4>待机</h4><p>彩虹呼吸 1s</p></div>
-    <div class="rgb-c"><div class="dot" style="background:#222"></div><h4>关机</h4><p>全灭</p></div>
-  </div>
-
-  <h3 style="font-size:.85rem;font-weight:600;margin:.8rem 0 .4rem">OLED 显示布局</h3>
-  <div class="f-block">
-    <p>SH1106 128&times;64，每 200ms 刷新，<code>u8g2_font_wqy12_t_gb2312</code> 中文字体：</p>
-    <ul>
-      <li>第 1 行：WiFi 连接状态 / SSID</li>
-      <li>第 2 行：总闸 ON/OFF + 自动/手动模式</li>
-      <li>第 3 行：光照值 / 光照阈值 (归一化 0~1000)</li>
-      <li>第 4 行：温度值 / 温度阈值 (&deg;C)</li>
-      <li>第 5 行：LED 灯 ON/OFF + 风扇 ON/OFF</li>
-    </ul>
-  </div>
-
-  <h3 style="font-size:.85rem;font-weight:600;margin:.8rem 0 .4rem">FreeRTOS 任务</h3>
-  <div class="grid-2">
-    <div class="card"><h3>WiFi_MQTT_Task</h3><p>栈 8192 字节，周期 5ms。轮询 WiFi 连接保持、MQTT 重连与心跳、状态变化检测与上报。状态变化即时上报 + 每 5 秒周期上报。</p></div>
-    <div class="card"><h3>LED_Color_Task</h3><p>栈 2048 字节，周期 10ms。驱动 RGB LED 动画，7 种状态模式切换，颜色渐变 lerp 插值。</p></div>
-  </div>
-  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">任务间通过 portENTER_CRITICAL 保护共享变量 system_enabled / auto_mode / function_mode</p>
-</section>
-
-<section id="manual">
-  <div class="section-header">
-    <span class="num">06</span>
-    <h2>操作手册</h2>
-    <p>从上电到正常运行的详细步骤</p>
-  </div>
-  <div class="step">
-    <div class="step-i"><div><h4>设备上电</h4><p>连接 USB 供电。RGB LED 执行 3 圈启动动画，串口输出 <code>=== 系统启动 ===</code>。</p></div></div>
-    <div class="step-i"><div><h4>WiFi 配置</h4><p>串口发送 <code>scan</code> 扫描热点，<code>connect &lt;ssid&gt; &lt;pass&gt;</code> 连接。</p></div></div>
-    <div class="step-i"><div><h4>MQTT 配置</h4><p>默认连接 <code>47.98.170.180:8081</code>，串口 <code>mqtt_id &lt;id&gt;</code> 可修改。</p></div></div>
-    <div class="step-i"><div><h4>开启系统</h4><p>按下 KEY1，RGB LED 闪烁后进入待机，OLED 显示数据，默认自动模式。</p></div></div>
-    <div class="step-i"><div><h4>自动运行</h4><p>系统据光照/温度自动控制 LED 与风扇。串口每 1 秒打印日志。</p></div></div>
-    <div class="step-i"><div><h4>切换手动</h4><p>长按 KEY2 2 秒进手动模式。短按 KEY2 循环 0~3 状态。</p></div></div>
-    <div class="step-i"><div><h4>返回自动</h4><p>手动模式下长按 KEY2 2 秒返回自动模式。</p></div></div>
-    <div class="step-i"><div><h4>关闭系统</h4><p>按下 KEY1 关闭总闸。再次按下重新开启。</p></div></div>
-    <div class="step-i"><div><h4>远程控制</h4><p>浏览器访问 <code>http://{设备IP}/api/status</code> 查看状态，<code>/api/system</code> 等接口控制。</p></div></div>
+    <div class="rc"><div class="dot" style="background:linear-gradient(135deg,#ff4444,#880000)"></div><h4>LED+风扇</h4><p>RGB 交替 100ms</p></div>
+    <div class="rc"><div class="dot" style="background:linear-gradient(135deg,#ff4444,#880000)"></div><h4>仅 LED</h4><p>RGB 交替 300ms</p></div>
+    <div class="rc"><div class="dot" style="background:linear-gradient(135deg,#44ff44,#008800)"></div><h4>仅风扇</h4><p>RGB 循环 500ms</p></div>
+    <div class="rc"><div class="dot" style="background:linear-gradient(135deg,#ffaa00,#884400)"></div><h4>WiFi断</h4><p>红绿闪烁 200ms</p></div>
+    <div class="rc"><div class="dot" style="background:linear-gradient(135deg,#4444ff,#000088)"></div><h4>MQTT断</h4><p>红绿呼吸 500ms</p></div>
+    <div class="rc"><div class="dot" style="background:linear-gradient(135deg,#44ff44,#008800)"></div><h4>待机</h4><p>彩虹呼吸 1s</p></div>
+    <div class="rc"><div class="dot" style="background:#222"></div><h4>关机</h4><p>全灭</p></div>
   </div>
 </section>
 
-<section id="params">
-  <div class="section-header">
-    <span class="num">07</span>
-    <h2>参数调节</h2>
-    <p>光照与温度阈值的取值逻辑与调节方式</p>
+<section id="m0">
+  <div class="sh"><span class="num">06</span><h2>操作手册</h2></div>
+  <div class="st">
+    <div class="st-i"><div><h4>上电</h4><p>USB 供电，RGB LED 3 圈启动动画。</p></div></div>
+    <div class="st-i"><div><h4>WiFi 配置</h4><p>串口 <code>scan</code> / <code>connect ssid pass</code></p></div></div>
+    <div class="st-i"><div><h4>开启系统</h4><p>按下 KEY1，自动模式运行。</p></div></div>
+    <div class="st-i"><div><h4>手动/自动切换</h4><p>长按 KEY2 2s 切换。</p></div></div>
+    <div class="st-i"><div><h4>远程控制</h4><p><code>http://{IP}/api/status</code></p></div></div>
   </div>
-  <div class="table-wrap">
+</section>
+
+<section id="pr0">
+  <div class="sh"><span class="num">07</span><h2>参数调节</h2></div>
+  <div class="tw">
     <table>
       <thead><tr><th>参数</th><th>默认</th><th>范围</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>光照阈值 (ADC)</td><td>1800</td><td>0~4095</td><td>低于此值判定为暗，点亮 LED</td></tr>
-        <tr><td>光照滞回</td><td>+400</td><td>固定</td><td>高于 (阈值+400) 判定为亮，熄灭 LED</td></tr>
-        <tr><td>光照 (归一化)</td><td>560</td><td>0~1000</td><td>公式：(4095-ADC)*1000/4095，MQTT 使用此值</td></tr>
-        <tr><td>温度阈值</td><td>34.0&deg;C</td><td>-55~125&deg;C</td><td>超过此值开风扇</td></tr>
-        <tr><td>温度滞回</td><td>-0.5&deg;C</td><td>固定</td><td>低于 (阈值-0.5) 关风扇</td></tr>
+        <tr><td>光照阈值 ADC</td><td>1800</td><td>0~4095</td><td>低于此值亮灯</td></tr>
+        <tr><td>光照滞回</td><td>+400</td><td>固定</td><td>高于阈值+400灭灯</td></tr>
+        <tr><td>归一化光照</td><td>560</td><td>0~1000</td><td>MQTT 使用</td></tr>
+        <tr><td>温度阈值</td><td>34.0&deg;C</td><td>-55~125</td><td>超过开风扇</td></tr>
+        <tr><td>温度滞回</td><td>-0.5&deg;C</td><td>固定</td><td>低于关风扇</td></tr>
       </tbody>
     </table>
   </div>
-  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">调节方式：MQTT 命令 <code>{"cmd":"set_threshold","temp":35.0,"light":600}</code> 或修改 <code>adc.cpp</code>/<code>tmp.cpp</code> 源码</p>
 </section>
 
-<section id="flow">
-  <div class="section-header">
-    <span class="num">08</span>
-    <h2>程序逻辑流程</h2>
-    <p>主循环与任务调度</p>
-  </div>
-  <div class="code">
-<span class="c">// setup() 初始化顺序</span><br>
-<span class="f">rgb_led_init</span>() &rarr; 启动动画<br>
-<span class="f">exit_init</span>()   &rarr; 按键/LED/继电器/ID<br>
-<span class="f">adc_init</span>()    &rarr; 光敏 ADC + 加载阈值<br>
-<span class="f">tmp_init</span>()    &rarr; DS18B20 + 加载阈值<br>
-<span class="f">oled_init</span>()   &rarr; SH1106 I&sup2;C<br>
-<span class="f">wifi_init</span>()   &rarr; WiFi 连接<br>
-<span class="f">web_init</span>()    &rarr; HTTP Server :80<br>
-<span class="f">mqtt_init</span>()   &rarr; MQTT 客户端<br>
-<span class="f">tasks_init</span>()  &rarr; 创建 FreeRTOS 任务<br><br>
-<span class="c">// loop() 主循环 (delay 10ms)</span><br>
-handle_key1 / handle_key2 / handle_serial<br>
-read_light_sensor / read_temperature<br>
-update_outputs / web_update / oled_update
-  </div>
+<section id="fl0">
+  <div class="sh"><span class="num">08</span><h2>程序逻辑</h2></div>
+  <div class="cd"><span class="c">// setup()</span><br>rgb_led_init &rarr; exit_init &rarr; adc_init &rarr; tmp_init &rarr; oled_init &rarr; wifi_init &rarr; web_init &rarr; mqtt_init &rarr; tasks_init<br><br><span class="c">// loop()</span><br>key1/key2/serial &rarr; read_light/read_temp &rarr; update_outputs/web/oled</div>
+</section>
 
-  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">update_outputs() 决策</h3>
-  <div class="code">
-<span class="k">if</span> (!system_enabled) &rarr; LED(LOW) relay(LOW)   <span class="c">// 全关</span><br>
-<span class="k">else if</span> (auto_mode)  &rarr; LED(get_light_state()) relay(get_fan_state())  <span class="c">// 自动</span><br>
-<span class="k">else</span> &rarr; <span class="k">switch</span>(function_mode) { <span class="k">case</span> <span class="n">0</span>~<span class="n">3</span> }  <span class="c">// 手动</span>
+<section id="se0">
+  <div class="sh"><span class="num">09</span><h2>开发环境</h2></div>
+  <div class="st">
+    <div class="st-i"><div><h4>安装 Arduino IDE + ESP32 包</h4><p>添加 <code>espressif.github.io/arduino-esp32</code> 索引</p></div></div>
+    <div class="st-i"><div><h4>安装库</h4><p>U8g2 / Adafruit NeoPixel / OneWire / DallasTemperature / PubSubClient / ArduinoJson</p></div></div>
+    <div class="st-i"><div><h4>编译上传</h4><p>选 ESP32C3 Dev Module，挑端口，上传。</p></div></div>
   </div>
 </section>
 
-<section id="setup">
-  <div class="section-header">
-    <span class="num">09</span>
-    <h2>开发环境搭建</h2>
-    <p>Arduino IDE 配置步骤</p>
-  </div>
-  <div class="step">
-    <div class="step-i"><div><h4>安装 Arduino IDE</h4><p>下载安装 2.x 或 1.8.x 版本。</p></div></div>
-    <div class="step-i"><div><h4>添加 ESP32 支持</h4><p>首选项 &rarr; 附加开发板网址添加 <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code>，安装 esp32 平台包。</p></div></div>
-    <div class="step-i"><div><h4>选择开发板</h4><p>工具 &rarr; 开发板 &rarr; ESP32C3 Dev Module</p></div></div>
-    <div class="step-i"><div><h4>安装库依赖</h4><p><code>U8g2</code> <code>Adafruit NeoPixel</code> <code>OneWire</code> <code>DallasTemperature</code> <code>PubSubClient</code> <code>ArduinoJson</code></p></div></div>
-    <div class="step-i"><div><h4>打开项目</h4><p>打开 <code>PCT_100_003.ino</code>，确认所有 .cpp/.h 在同一目录。</p></div></div>
-    <div class="step-i"><div><h4>编译上传</h4><p>选择端口后点击上传。首次需按住 BOOT 键。</p></div></div>
-  </div>
+<section id="a0">
+  <div class="sh"><span class="num">10</span><h2>Web API</h2><p>HTTP :80 RESTful</p></div>
+  <div class="ar"><span class="m g">GET</span><span class="p">/</span><span class="d">PCT-100-003 OK</span></div>
+  <div class="ar"><span class="m g">GET</span><span class="p">/api/status</span><span class="d">完整状态 JSON</span></div>
+  <div class="ar"><span class="m p">POST</span><span class="p">/api/system</span><span class="d">切换总开关</span></div>
+  <div class="ar"><span class="m p">POST</span><span class="p">/api/mode</span><span class="d">切自动/手动</span></div>
+  <div class="ar"><span class="m p">POST</span><span class="p">/api/function?mode=N</span><span class="d">手动状态 0~3</span></div>
+  <div class="ar"><span class="m p">POST</span><span class="p">/api/led?state=0|1</span><span class="d">独立控 LED</span></div>
+  <div class="ar"><span class="m p">POST</span><span class="p">/api/fan?state=0|1</span><span class="d">独立控风扇</span></div>
+  <div class="ar"><span class="m g">GET</span><span class="p">/api/network</span><span class="d">网络信息</span></div>
+  <div class="ar"><span class="m g">GET</span><span class="p">/api/scan</span><span class="d">扫描WiFi</span></div>
+  <div class="ar"><span class="m p">POST</span><span class="p">/api/wifi_connect</span><span class="d">连接WiFi</span></div>
+  <div class="ar"><span class="m p">POST</span><span class="p">/api/wifi_forget</span><span class="d">清除WiFi</span></div>
 </section>
 
-<section id="flash">
-  <div class="section-header">
-    <span class="num">10</span>
-    <h2>固件烧录指南</h2>
-    <p>烧录步骤与项目结构</p>
-  </div>
-  <div class="step">
-    <div class="step-i"><div><h4>连接硬件</h4><p>USB 连接 ESP32-C3，确认串口驱动已安装。</p></div></div>
-    <div class="step-i"><div><h4>进入下载模式</h4><p>按住 BOOT &rarr; 短按 EN &rarr; 松开 BOOT。</p></div></div>
-    <div class="step-i"><div><h4>烧录参数</h4><p>Flash Size 4MB &middot; Partition Scheme Default 4MB &middot; Upload Speed 921600</p></div></div>
-    <div class="step-i"><div><h4>烧录</h4><p>点击上传，编译后自动写入 Flash。完成后自动复位。</p></div></div>
-    <div class="step-i"><div><h4>验证</h4><p>串口输出 <code>=== 系统启动 ===</code> 确认运行正常。</p></div></div>
-  </div>
-  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">项目结构</h3>
-  <div class="code">
-PCT_100_003/<br>
-  <span class="f">PCT_100_003.ino</span>    &larr; 主程序<br>
-  adc.cpp/h  tmp.cpp/h  led.cpp/h<br>
-  relay.cpp/h  key.cpp/h  rgb_led.cpp/h<br>
-  oled.cpp/h  wifi_manager.cpp/h<br>
-  mqtt.cpp/h  web_ui.cpp/h  exit.cpp/h<br>
-  tasks.cpp/h  version.h  bak/
-  </div>
+<section id="q0">
+  <div class="sh"><span class="num">11</span><h2>MQTT</h2></div>
+  <div class="fb"><h4>默认配置</h4><p>Host <code>47.98.170.180:8081</code> User <code>dzdx_emqx</code> ClientID <code>PCT_{id}</code></p></div>
+  <div class="cd"><span class="c">// 主题</span><br>上报: chemctrl/{id}/status<br>订阅: chemctrl/{id}/command</div>
+  <div class="cd"><span class="c">// 命令</span><br>{<span class="s">"cmd"</span>:<span class="s">"set_relay"</span>,<span class="s">"relay"</span>:<span class="n">3</span>,<span class="s">"value"</span>:<span class="k">true</span>}<br>{<span class="s">"cmd"</span>:<span class="s">"set_mode"</span>,<span class="s">"mode"</span>:<span class="s">"auto"</span>}<br>{<span class="s">"cmd"</span>:<span class="s">"set_threshold"</span>,<span class="s">"temp"</span>:<span class="n">35</span>,<span class="s">"light"</span>:<span class="n">600</span>}<br>{<span class="s">"cmd"</span>:<span class="s">"get_status"</span>} &nbsp; {<span class="s">"cmd"</span>:<span class="s">"reboot"</span>}</div>
 </section>
 
-<section id="api">
-  <div class="section-header">
-    <span class="num">11</span>
-    <h2>Web API</h2>
-    <p>HTTP Server 端口 80，RESTful 接口</p>
-  </div>
-  <div>
-    <div class="api-row"><span class="method g">GET</span><span class="path">/</span><span class="desc">根路径 "PCT-100-003 OK"</span></div>
-    <div class="api-row"><span class="method g">GET</span><span class="path">/api/status</span><span class="desc">完整状态：system/auto/fn/light/temp/led/fan</span></div>
-    <div class="api-row"><span class="method p">POST</span><span class="path">/api/system</span><span class="desc">切换总开关</span></div>
-    <div class="api-row"><span class="method p">POST</span><span class="path">/api/mode</span><span class="desc">切换自动/手动</span></div>
-    <div class="api-row"><span class="method p">POST</span><span class="path">/api/function?mode=N</span><span class="desc">手动模式设状态 (0~3)</span></div>
-    <div class="api-row"><span class="method p">POST</span><span class="path">/api/led?state=0|1</span><span class="desc">独立控制 LED</span></div>
-    <div class="api-row"><span class="method p">POST</span><span class="path">/api/fan?state=0|1</span><span class="desc">独立控制风扇</span></div>
-    <div class="api-row"><span class="method g">GET</span><span class="path">/api/network</span><span class="desc">网络信息 (SSID/IP/Mask/Gateway)</span></div>
-    <div class="api-row"><span class="method g">GET</span><span class="path">/api/scan</span><span class="desc">扫描 WiFi 热点 JSON</span></div>
-    <div class="api-row"><span class="method p">POST</span><span class="path">/api/wifi_connect?ssid=X&pass=Y</span><span class="desc">连接 WiFi</span></div>
-    <div class="api-row"><span class="method p">POST</span><span class="path">/api/wifi_forget</span><span class="desc">清除 WiFi 配置</span></div>
-  </div>
-  <div class="code" style="margin-top:.5rem">{ <span class="s">"system"</span>:<span class="n">1</span>, <span class="s">"auto"</span>:<span class="n">1</span>, <span class="s">"fn"</span>:<span class="n">0</span>, <span class="s">"light"</span>:<span class="n">2048</span>, <span class="s">"temp"</span>:<span class="n">26.5</span>, <span class="s">"led"</span>:<span class="n">0</span>, <span class="s">"fan"</span>:<span class="n">0</span> }</div>
+<section id="sr0">
+  <div class="sh"><span class="num">12</span><h2>串口命令</h2></div>
+  <div class="cr"><code>help</code><span>命令列表</span></div>
+  <div class="cr"><code>scan</code><span>扫描WiFi</span></div>
+  <div class="cr"><code>connect ssid pass</code><span>连接WiFi</span></div>
+  <div class="cr"><code>forget</code><span>清除WiFi</span></div>
+  <div class="cr"><code>ip</code><span>网络信息</span></div>
+  <div class="cr"><code>mqtt_info</code><span>MQTT配置</span></div>
+  <div class="cr"><code>connectmqtt</code><span>连MQTT</span></div>
+  <div class="cr"><code>mqtt_set h p u pw</code><span>设置MQTT</span></div>
+  <div class="cr"><code>mqtt_id id</code><span>设设备ID</span></div>
 </section>
 
-<section id="mqtt">
-  <div class="section-header">
-    <span class="num">12</span>
-    <h2>MQTT 物联网通信</h2>
-    <p>远程监控与控制协议</p>
-  </div>
-  <div class="f-block">
-    <h4>通信架构</h4>
-    <p>Client ID: <code>PCT_{device_id}</code> &middot; 订阅命令主题 &middot; 每 5 秒 + 变化时上报状态</p>
-  </div>
-  <div class="code" style="margin-bottom:.5rem">
-<span class="c">// 默认连接参数</span><br>
-Host: <span class="s">47.98.170.180</span>  Port: <span class="n">8081</span><br>
-User: <span class="s">dzdx_emqx</span>  Pass: <span class="s">Jp4!sQ7$</span><br><br>
-<span class="c">// 主题</span><br>
-上报: <span class="f">chemctrl/{id}/status</span><br>
-订阅: <span class="f">chemctrl/{id}/command</span>
-  </div>
-
-  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">命令格式</h3>
-  <div class="code">
-<span class="c">// 控制执行器 (relay=3 LED, relay=4 风扇)</span><br>
-{ <span class="s">"cmd"</span>:<span class="s">"set_relay"</span>, <span class="s">"relay"</span>:<span class="n">3</span>, <span class="s">"value"</span>:<span class="k">true</span> }<br><br>
-<span class="c">// 切换模式</span><br>
-{ <span class="s">"cmd"</span>:<span class="s">"set_mode"</span>, <span class="s">"mode"</span>:<span class="s">"auto"</span> }<br><br>
-<span class="c">// 设置阈值</span><br>
-{ <span class="s">"cmd"</span>:<span class="s">"set_threshold"</span>, <span class="s">"temp"</span>:<span class="n">35.0</span>, <span class="s">"light"</span>:<span class="n">600</span> }<br><br>
-<span class="c">// 查询状态 / 重启</span><br>
-{ <span class="s">"cmd"</span>:<span class="s">"get_status"</span> } &nbsp; { <span class="s">"cmd"</span>:<span class="s">"reboot"</span> }
-  </div>
-
-  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">状态上报</h3>
-  <div class="code">
-{<br>
-  <span class="s">"temperature"</span>: <span class="n">26.5</span>,<br>
-  <span class="s">"light"</span>: <span class="n">450</span>,<br>
-  <span class="s">"mode"</span>: <span class="s">"auto"</span>,<br>
-  <span class="s">"key1_lock"</span>: <span class="k">true</span>,<br>
-  <span class="s">"relay3"</span>: <span class="k">false</span>,<br>
-  <span class="s">"relay4"</span>: <span class="k">false</span>,<br>
-  <span class="s">"temp_threshold"</span>: <span class="n">34.0</span>,<br>
-  <span class="s">"light_threshold"</span>: <span class="n">560</span><br>
-}
-  </div>
-
-  <h3 style="font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem">串口管理命令</h3>
-  <div class="cmd-row"><code>mqtt_info</code><span>显示 MQTT 配置与连接状态</span></div>
-  <div class="cmd-row"><code>connectmqtt</code><span>手动连接 MQTT</span></div>
-  <div class="cmd-row"><code>disconnectmqtt</code><span>断开 MQTT</span></div>
-  <div class="cmd-row"><code>forgetmqtt</code><span>清除配置恢复默认</span></div>
-  <div class="cmd-row"><code>mqtt_set host port user pass</code><span>设置 Broker 参数并重连</span></div>
-  <div class="cmd-row"><code>mqtt_id device_id</code><span>设置设备 ID</span></div>
+<section id="t0">
+  <div class="sh"><span class="num">13</span><h2>故障排查</h2></div>
+  <div class="tr"><div class="q">OLED 无显示</div><div class="a">检查 I&sup2;C 接线 SDA-GPIO4 SCL-GPIO5</div></div>
+  <div class="tr"><div class="q">WiFi 连不上</div><div class="a"><code>scan</code> 确认热点 / <code>forget</code> 重试</div></div>
+  <div class="tr"><div class="q">MQTT 连不上</div><div class="a"><code>mqtt_info</code> 查看配置 / 检查 WiFi</div></div>
+  <div class="tr"><div class="q">温度 -127&deg;C</div><div class="a">DS18B20 接线 GPIO10 / 需 4.7k&Omega; 上拉</div></div>
+  <div class="tr"><div class="q">RGB 不亮</div><div class="a">WS2812B 数据线 GPIO0 / 需 5V</div></div>
+  <div class="tr"><div class="q">Web 无法访问</div><div class="a"><code>ip</code> 查设备 IP / 同网段</div></div>
+  <div class="tr"><div class="q">继电器不动</div><div class="a">查供电 / GPIO7 HIGH=开</div></div>
 </section>
 
-<section id="serial">
-  <div class="section-header">
-    <span class="num">13</span>
-    <h2>串口命令行</h2>
-    <p>9600 baud 串口命令参考（输入 help 查看）</p>
-  </div>
-  <div class="cmd-row"><code>help</code><span>打印命令列表</span></div>
-  <div class="cmd-row"><code>scan</code><span>扫描周边 WiFi</span></div>
-  <div class="cmd-row"><code>connect ssid pass</code><span>连接 WiFi</span></div>
-  <div class="cmd-row"><code>forget</code><span>清除已保存 WiFi</span></div>
-  <div class="cmd-row"><code>ip</code><span>显示 WiFi 连接信息</span></div>
-  <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">MQTT 命令见上节。所有命令支持 \n 或 \r 换行。</p>
-</section>
-
-<section id="trouble">
-  <div class="section-header">
-    <span class="num">14</span>
-    <h2>故障排查</h2>
-    <p>常见问题与诊断方法</p>
-  </div>
-  <div class="t-row"><div class="q">OLED 无显示</div><div class="a">检查 I&sup2;C 接线 (SDA-GPIO4, SCL-GPIO5) 和供电。串口查看启动错误信息。</div></div>
-  <div class="t-row"><div class="q">WiFi 连接失败</div><div class="a"><code>scan</code> 确认热点可见。检查密码。路由器 MAC 过滤需加 ESP32-C3 地址。<code>forget</code> 后重试。</div></div>
-  <div class="t-row"><div class="q">MQTT 连接失败</div><div class="a"><code>mqtt_info</code> 查看配置。确认 WiFi 已连。检查 Broker 接受 Client ID <code>PCT_{id}</code>。</div></div>
-  <div class="t-row"><div class="q">温度 -127&deg;C</div><div class="a">DS18B20 通信故障。查接线 GPIO10，确认供电。数据线需 4.7k&Omega; 上拉。</div></div>
-  <div class="t-row"><div class="q">光照值恒 0/4095</div><div class="a">ADC 引脚短路或开路。检查光敏电阻分压电路。</div></div>
-  <div class="t-row"><div class="q">RGB LED 不亮</div><div class="a">查 NeoPixel 数据线 GPIO0。WS2812B 通常需 5V 供电。</div></div>
-  <div class="t-row"><div class="q">Web 无法访问</div><div class="a"><code>ip</code> 确认设备 IP。同网段访问。查 <code>HTTP server started</code> 日志。</div></div>
-  <div class="t-row"><div class="q">上传失败</div><div class="a">按住 BOOT 再上传。降速至 115200。换 USB 线。确认开发板选 ESP32-C3。</div></div>
-  <div class="t-row"><div class="q">继电器不动</div><div class="a">查继电器供电。GPIO7 输出 HIGH=开。继电器模块通常需 5V 驱动。</div></div>
-  <div class="t-row"><div class="q">系统重启</div><div class="a">电源需 >500mA。查供电电压。串口监视异常输出。查 WiFi 信号。</div></div>
-</section>
-
+<footer><p>PCT-100-003 &middot; v1.0.0 &middot; Author: litack &middot; 2026</p></footer>
 </div>
+
+<!-- ==================== TAB 1: 博物馆 ==================== -->
+<div class="tab-page" id="tab1">
+
+<div class="hero">
+  <div class="badge">Hebei GEO University</div>
+  <h1>河北地质大学<br><span class="dim">地球科学博物馆</span></h1>
+  <p class="sub">一座集地球科学科普、教学实践与科研于一体的综合性博物馆，馆藏数万件地质标本，是华北地区重要的地学科普教育基地。</p>
+  <div class="tags">
+    <span>国家科普基地</span><span>地学殿堂</span><span>矿物晶体</span><span>恐龙化石</span>
+  </div>
+</div>
+
+<section id="o1">
+  <div class="sh"><span class="num">01</span><h2>博物馆概览</h2></div>
+  <div class="grid-2">
+    <div class="card"><div class="ic">&#9968;</div><h3>建馆背景</h3><p>河北地质大学地球科学博物馆始建于 1992 年，前身为河北地质学院地质陈列馆，是河北省首家以地球科学为主题的综合性高校博物馆。</p></div>
+    <div class="card"><div class="ic">&#128218;</div><h3>馆藏规模</h3><p>馆藏各类地质标本 3 万余件，涵盖矿物、岩石、古生物化石、宝石玉石、矿产资源等五大类，其中国家级珍贵标本 200 余件。</p></div>
+    <div class="card"><div class="ic">&#127891;</div><h3>社会荣誉</h3><p>先后获评"全国科普教育基地"、"河北省科普示范基地"、"石家庄市中小学生研学实践教育基地"等称号。</p></div>
+    <div class="card"><div class="ic">&#128200;</div><h3>年接待量</h3><p>年均接待参观者超过 5 万人次，举办各类科普活动 100 余场，覆盖大中小学生及社会公众。</p></div>
+  </div>
+</section>
+
+<section id="h1">
+  <div class="sh"><span class="num">02</span><h2>展厅特色</h2><p>六大常设展厅，带你领略地球 46 亿年的演化历程</p></div>
+  <div class="grid-2">
+    <div class="card"><h3>地球起源厅</h3><p>展示地球的诞生与演化过程，包括太阳系模型、地球内部结构剖面、板块运动模拟装置等，生动再现地球 46 亿年的沧桑巨变。</p></div>
+    <div class="card"><h3>矿物岩石厅</h3><p>收藏了来自全球各地的 2000 余种矿物晶体和岩石标本，包括石英、方解石、萤石、电气石等精美矿物晶簇。</p></div>
+    <div class="card"><h3>古生物化石厅</h3><p>展出各类古生物化石 1000 余件，包括三叶虫、菊石、鱼龙、恐龙蛋等，其中不乏在河北境内发现的珍贵化石标本。</p></div>
+    <div class="card"><h3>宝石玉石厅</h3><p>陈列钻石、红宝石、蓝宝石、翡翠、和田玉等 300 余件宝玉石标本，配以灯光展示其璀璨光泽，并介绍宝石鉴定知识。</p></div>
+    <div class="card"><h3>矿产资源厅</h3><p>展示河北省及全国重要矿产资源的分布、开采与利用情况，包括铁矿、煤矿、金矿等典型矿石标本和采矿业发展历程。</p></div>
+    <div class="card"><h3>恐龙与生命厅</h3><p>以恐龙化石骨架和生命演化树为主线，展示从寒武纪生命大爆发到人类出现的完整生命演化历程。</p></div>
+  </div>
+</section>
+
+<section id="c1">
+  <div class="sh"><span class="num">03</span><h2>镇馆之宝</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>不寻常华北龙</h3><p>博物馆标志性展品——不寻常华北龙（Huabeisaurus allocotus）化石骨架，全长约 20 米，是国内保存最完整的蜥脚类恐龙化石之一，发现于河北省阳原县。</p></div>
+    <div class="card"><h3>巨型鱼龙化石</h3><p>产自西藏的巨型鱼龙化石，体长超过 10 米，是研究青藏高原古环境的重要材料。</p></div>
+    <div class="card"><h3>大型水晶晶簇</h3><p>重达 800 余公斤的天然水晶晶簇，晶体通透完整，产自江苏东海，是国内罕见的巨型水晶标本。</p></div>
+    <div class="card"><h3>邢台太行菊石群</h3><p>产自河北邢台太行山区的大规模菊石化石群，展示了中生代海洋生态系统的繁荣景象。</p></div>
+  </div>
+</section>
+
+<section id="e1">
+  <div class="sh"><span class="num">04</span><h2>科普教育</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>小小讲解员</h3><p>面向中小学生招募培训"小小讲解员"，让孩子们在讲解实践中学习地学知识、锻炼表达能力。</p></div>
+    <div class="card"><h3>地学夏令营</h3><p>每年暑期举办地学主题夏令营，带领青少年赴野外地质考察点实地学习地质知识。</p></div>
+    <div class="card"><h3>科普讲座</h3><p>定期邀请校内外专家举办地球科学科普讲座，面向社会公众免费开放。</p></div>
+    <div class="card"><h3>流动博物馆</h3><p>将精选标本带入中小学和社区，让无法到馆的公众也能感受地球科学的魅力。</p></div>
+  </div>
+</section>
+
+<section id="i1">
+  <div class="sh"><span class="num">05</span><h2>参观信息</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>开放时间</h3><p>周二至周日 9:00-17:00（16:00 停止入馆），周一闭馆（法定节假日除外）。</p></div>
+    <div class="card"><h3>地址</h3><p>河北省石家庄市槐安东路 136 号 河北地质大学校本部内。</p></div>
+    <div class="card"><h3>门票</h3><p>免费开放，凭身份证或有效证件入馆。团体参观需提前预约。</p></div>
+    <div class="card"><h3>交通路线</h3><p>市内乘公交 43路、49路、65路、71路至"槐安路口"站下车；地铁 3 号线"槐安桥"站。</p></div>
+  </div>
+</section>
+
+<section id="v1">
+  <div class="sh"><span class="num">06</span><h2>虚拟展厅</h2><p>在线浏览部分馆藏精品</p></div>
+  <div class="grid-3">
+    <div class="card" style="text-align:center;padding:1.5rem .5rem"><div style="font-size:2rem;margin-bottom:.5rem">&#127758;</div><h3>地球结构</h3><p>地壳-地幔-地核三维模型</p></div>
+    <div class="card" style="text-align:center;padding:1.5rem .5rem"><div style="font-size:2rem;margin-bottom:.5rem">&#10070;</div><h3>矿物晶体</h3><p>360&deg; 旋转展示</p></div>
+    <div class="card" style="text-align:center;padding:1.5rem .5rem"><div style="font-size:2rem;margin-bottom:.5rem">&#129430;</div><h3>恐龙世界</h3><p>3D 化石复原</p></div>
+    <div class="card" style="text-align:center;padding:1.5rem .5rem"><div style="font-size:2rem;margin-bottom:.5rem">&#9981;</div><h3>宝石鉴赏</h3><p>高清细节影像</p></div>
+    <div class="card" style="text-align:center;padding:1.5rem .5rem"><div style="font-size:2rem;margin-bottom:.5rem">&#127746;</div><h3>古生物</h3><p>化石图谱数据库</p></div>
+    <div class="card" style="text-align:center;padding:1.5rem .5rem"><div style="font-size:2rem;margin-bottom:.5rem">&#127757;</div><h3>VR 全景</h3><p>线上沉浸式参观</p></div>
+  </div>
+</section>
+
+<footer><p>河北地质大学地球科学博物馆 &middot; 地址：河北省石家庄市槐安东路 136 号</p></footer>
+</div>
+
+<!-- ==================== TAB 2: 学校简介 ==================== -->
+<div class="tab-page" id="tab2">
+
+<div class="hero">
+  <div class="badge">Hebei GEO University</div>
+  <h1>河北地质大学<br><span class="dim">Hebei GEO University</span></h1>
+  <p class="sub">教育部批准的省属重点骨干大学，以地球科学为特色，理、工、经、管、法、文、艺多学科协调发展，培养高素质应用型人才。</p>
+  <div class="tags">
+    <span>省属重点</span><span>地学特色</span><span>博士学位授予</span><span>1953年建校</span>
+  </div>
+</div>
+
+<section id="o2">
+  <div class="sh"><span class="num">01</span><h2>学校概况</h2></div>
+  <div class="grid-2">
+    <div class="card"><div class="ic">&#127891;</div><h3>办学层次</h3><p>河北省属重点骨干大学，博士学位授予单位，拥有学士、硕士、博士完整人才培养体系。设有 20 个教学院系，在校生 2 万余人。</p></div>
+    <div class="card"><div class="ic">&#128218;</div><h3>学科门类</h3><p>以地球科学为优势特色，覆盖理学、工学、经济学、管理学、法学、文学、艺术学七大学科门类，拥有 9 个一级学科硕士学位授权点。</p></div>
+    <div class="card"><div class="ic">&#127979;</div><h3>校区分布</h3><p>校本部位于石家庄市槐安东路 136 号，占地约 1000 余亩。新校区位于石家庄市正定新区，计划进一步拓展办学空间。</p></div>
+    <div class="card"><div class="ic">&#128101;</div><h3>师资力量</h3><p>现有教职工 1500 余人，其中教授、副教授 500 余人，具有博士学位教师占比超过 50%，拥有国家级和省级教学名师 20 余人。</p></div>
+  </div>
+</section>
+
+<section id="h2">
+  <div class="sh"><span class="num">02</span><h2>历史沿革</h2></div>
+  <div class="st">
+    <div class="st-i"><div><h4>1953 年</h4><p>中央人民政府地质部在河北省宣化县创建宣化地质学校，为新中国培养首批地质技术人才。</p></div></div>
+    <div class="st-i"><div><h4>1971 年</h4><p>升格为河北地质学院，开始本科层次办学，隶属地质矿产部。</p></div></div>
+    <div class="st-i"><div><h4>1985 年</h4><p>学校主体迁至河北省省会石家庄市，办学条件显著改善。</p></div></div>
+    <div class="st-i"><div><h4>1996 年</h4><p>更名为石家庄经济学院，学科结构向经管类拓展延伸。</p></div></div>
+    <div class="st-i"><div><h4>2016 年</h4><p>更名为河北地质大学，回归地学特色，开启建设高水平大学新征程。</p></div></div>
+    <div class="st-i"><div><h4>2021 年</h4><p>获批博士学位授予单位，地质学、地质资源与地质工程为博士学位授权一级学科。</p></div></div>
+  </div>
+</section>
+
+<section id="c2">
+  <div class="sh"><span class="num">03</span><h2>院系设置</h2><p>20 个教学院系，涵盖七大学科门类</p></div>
+  <div class="grid-3">
+    <div class="card"><h3>地球科学学院</h3><p>地质学、地球化学、古生物学</p></div>
+    <div class="card"><h3>资源学院</h3><p>资源勘查工程、地质工程</p></div>
+    <div class="card"><h3>宝石与材料学院</h3><p>宝石及材料工艺学、产品设计</p></div>
+    <div class="card"><h3>管理学院</h3><p>工商管理、会计学、旅游管理</p></div>
+    <div class="card"><h3>经济学院</h3><p>经济学、金融学、国际经济与贸易</p></div>
+    <div class="card"><h3>信息工程学院</h3><p>计算机科学与技术、软件工程</p></div>
+    <div class="card"><h3>法政学院</h3><p>法学、行政管理、劳动与社会保障</p></div>
+    <div class="card"><h3>艺术学院</h3><p>环境设计、视觉传达设计、产品设计</p></div>
+    <div class="card"><h3>数理学院</h3><p>数学与应用数学、应用物理学</p></div>
+    <div class="card"><h3>外国语学院</h3><p>英语、法语、翻译</p></div>
+    <div class="card"><h3>水资源与环境学院</h3><p>水文与水资源工程、环境工程</p></div>
+    <div class="card"><h3>土地科学与空间规划学院</h3><p>土地资源管理、测绘工程</p></div>
+  </div>
+</section>
+
+<section id="r2">
+  <div class="sh"><span class="num">04</span><h2>学科科研</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>博士学位授权</h3><p>地质学、地质资源与地质工程 2 个一级学科博士点。</p></div>
+    <div class="card"><h3>硕士学位授权</h3><p>9 个一级学科硕士点、13 个专业学位硕士点。</p></div>
+    <div class="card"><h3>重点实验室</h3><p>拥有省部级重点实验室 5 个，包括河北省矿产资源重点实验室、河北省地球科学重点实验室等。</p></div>
+    <div class="card"><h3>科研项目</h3><p>近五年承担国家级科研项目 80 余项，省部级项目 200 余项，科研经费累计超过 2 亿元。</p></div>
+  </div>
+</section>
+
+<section id="c22">
+  <div class="sh"><span class="num">05</span><h2>校园文化</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>校训</h3><p>勤奋、求实、团结、创新 —— 传承地质人艰苦朴素、求真务实的优良传统。</p></div>
+    <div class="card"><h3>校园活动</h3><p>每年举办"地学文化节"、"科技文化艺术节"、"社团活动月"等品牌活动，丰富学生课余生活。</p></div>
+    <div class="card"><h3>学生社团</h3><p>拥有学术科技、志愿服务、文化艺术、体育竞技等各类学生社团 100 余个，活跃校园文化氛围。</p></div>
+    <div class="card"><h3>地学文化</h3><p>依托地球科学博物馆、地质实习基地等资源，打造独具特色的地学文化育人体系。</p></div>
+  </div>
+</section>
+
+<section id="i2">
+  <div class="sh"><span class="num">06</span><h2>招生就业</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>招生规模</h3><p>面向全国 31 个省（自治区、直辖市）招生，年招收本科生 5000 余人、研究生 800 余人。</p></div>
+    <div class="card"><h3>就业前景</h3><p>毕业生就业率连续多年保持在 90% 以上，主要就业方向包括地质勘探、国土资源、环境保护、工程建设、金融保险等领域。</p></div>
+    <div class="card"><h3>校企合作</h3><p>与中国地质调查局、河北省地矿局、中国石油等 200 余家单位建立合作关系，共建实习实训基地。</p></div>
+    <div class="card"><h3>继续深造</h3><p>考研率逐年上升，毕业生被中国科学院、中国地质大学、中国石油大学等重点院校录取。</p></div>
+  </div>
+</section>
+
+<section id="v2">
+  <div class="sh"><span class="num">07</span><h2>校区导览</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>校本部（槐安路校区）</h3><p>地址：河北省石家庄市槐安东路 136 号。主要设施：主教学楼、图书馆、地球科学博物馆、地质实习基地、体育馆、学生公寓等。</p></div>
+    <div class="card"><h3>北校区（育才街校区）</h3><p>地址：河北省石家庄市育才街 126 号。主要承担部分本科教学与研究生培养任务。</p></div>
+    <div class="card"><h3>正定新区校区（规划）</h3><p>位于石家庄市正定新区，规划占地面积 1200 亩，将建设成为现代化智慧校园。</p></div>
+    <div class="card"><h3>实习基地</h3><p>在河北秦皇岛、太行山、张家口等地建有多个野外地质实习基地，满足实践教学需求。</p></div>
+  </div>
+</section>
+
+<footer><p>河北地质大学 &middot; 地址：河北省石家庄市槐安东路 136 号 &middot; 网址：www.hgu.edu.cn</p></footer>
+</div>
+
+</div><!-- .main -->
 
 <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
 
-<footer>
-  <p>PCT-100-003 化工控制实训装置 &middot; 固件 v1.0.0 &middot; Author: litack &middot; 2026</p>
-  <p style="margin-top:.2rem">基于 ESP32-C3 &middot; Arduino Framework</p>
-</footer>
-
 <script>
+// tab switching
+var tabs = document.querySelectorAll('.tabs button');
+var pages = document.querySelectorAll('.tab-page');
+var sidebars = [document.getElementById('sb0'), document.getElementById('sb1'), document.getElementById('sb2')];
+
+tabs.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(this.getAttribute('data-tab'));
+    tabs.forEach(function(b){ b.classList.remove('cur'); });
+    this.classList.add('cur');
+    pages.forEach(function(p){ p.classList.remove('cur'); });
+    document.getElementById('tab' + idx).classList.add('cur');
+    sidebars.forEach(function(s){ s.classList.remove('show'); });
+    sidebars[idx].classList.add('show');
+    window.scrollTo({top:0});
+  });
+});
+
 // back to top
-window.addEventListener('scroll',function(){document.getElementById('btt').classList.toggle('show',window.scrollY>300)});
-// sidebar active
-var sections=document.querySelectorAll('section[id]');
-window.addEventListener('scroll',function(){
-  var cur='';
-  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)cur=s.id});
-  document.querySelectorAll('.sidebar a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+window.addEventListener('scroll', function(){
+  document.getElementById('btt').classList.toggle('sh', window.scrollY > 300);
+});
+
+// sidebar active tracking
+var sections = document.querySelectorAll('.tab-page.cur section[id]');
+window.addEventListener('scroll', function(){
+  var curSb = document.querySelector('.sb.show');
+  if (!curSb) return;
+  var cur = '';
+  var secs = curSb.querySelectorAll('a');
+  secs.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  secs.forEach(function(a){
+    a.classList.toggle('cur', a.getAttribute('href') === '#' + cur);
+  });
 });
 </script>
 </body>
